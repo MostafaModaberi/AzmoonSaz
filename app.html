@@ -4496,7 +4496,7 @@
       const animBgInp = animBgCard.querySelector('input');
       const fastModeInp = fastModeCard.querySelector('input');
       const savedAnim = LS.getItem('azmoon_anim_bg') !== '0';
-      const savedFast = LS.getItem('azmoon_fast_mode') === '1';
+      const savedFast = LS.getItem('azmoon_fast_mode') !== '0';
       animBgInp.checked = savedAnim;
       fastModeInp.checked = savedFast;
       document.body.classList.toggle('no-anim-bg', !savedAnim);
@@ -5419,7 +5419,7 @@
         const ang = Math.atan2(dy, dx);
         let best = null, bestDiff = Infinity;
         for (const it of items) {
-          let diff = Math.abs(ang - it.angle);
+          let diff = Math.abs(ang - it.angle) % (Math.PI * 2);
           if (diff > Math.PI) diff = Math.PI * 2 - diff;
           if (diff < bestDiff) { bestDiff = diff; best = it; }
         }
