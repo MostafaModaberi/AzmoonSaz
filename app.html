@@ -600,14 +600,38 @@
       line-height: 1.55;
     }
 
+    #props {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    #props > label {
+      display: block;
+      margin: 0;
+    }
+
     .btn-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 6px;
+      width: 100%;
+      align-items: stretch;
+    }
+
+    .btn-row > * {
+      min-width: 0;
     }
 
     .btn-row button {
       width: 100%;
+      min-width: 0;
+      white-space: normal;
+      line-height: 1.35;
+      padding: 6px 6px;
+      font-size: 11.5px;
+      min-height: 34px;
     }
 
     /* کلید سوئیچ مدرن */
@@ -1161,6 +1185,7 @@
       transition: background 0.12s ease;
     }
     [data-p]:hover { background: rgba(5, 150, 105, 0.08); }
+    [data-p].p-active:not(:focus) { background: rgba(16, 185, 129, 0.09); box-shadow: 0 0 0 1px dashed var(--primary); }
     [data-p]:focus { background: #d1fae5; box-shadow: 0 0 0 1.5px var(--primary); }
     [data-p]:empty::after { content: "…………"; color: #94a3b8; }
     [data-p][data-opt="1"] { min-width: 6px; }
@@ -1195,6 +1220,148 @@
     .fr-b.on, .fr-free.on {
       background: #f0fdf4;
       box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.35);
+    }
+    .fr-b.on-item {
+      background: #ecfdf5;
+      box-shadow: inset -3px 0 0 var(--primary), 0 0 0 2px rgba(5, 150, 105, 0.45);
+    }
+    body.multi-active [data-b] {
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .fr-b.multi-sel, .fr-free.multi-sel {
+      background: #d1fae5 !important;
+      box-shadow: 0 0 0 2.5px #059669, 0 6px 18px rgba(5, 150, 105, 0.16) !important;
+    }
+    .fr-b.multi-sel::before, .fr-free.multi-sel::before {
+      content: "✓";
+      position: absolute;
+      top: 3px;
+      left: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #059669;
+      color: #fff;
+      font-family: var(--ui-font);
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35);
+    }
+    [data-p].p-multi-sel {
+      background: #d1fae5 !important;
+      box-shadow: 0 0 0 1.5px #059669 !important;
+    }
+    #multiBar {
+      position: fixed;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 110;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    #multiBar.show { display: inline-flex; }
+    #multiBar button {
+      min-height: 26px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      border-color: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      box-shadow: none;
+    }
+    #multiBar button:hover {
+      background: rgba(255, 255, 255, 0.26);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+    #multiBar button.mb-copy { background: #059669; border-color: transparent; }
+    #multiBar button.mb-del { background: #dc2626; border-color: transparent; }
+    #dGhost .g-cnt {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+    }
+    .item-rs {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 7px;
+      cursor: ns-resize;
+      z-index: 4;
+      touch-action: none;
+    }
+    .item-rs:hover::after,
+    .fr-b.on-item > .item-rs::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 1px;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(5, 150, 105, 0.42);
+    }
+    .item-rs:hover::after {
+      background: var(--primary);
+    }
+    .item-props-card {
+      background: rgba(236, 253, 245, 0.72);
+      border: 1px solid var(--primary-border);
+      border-radius: 11px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 4px 0;
+    }
+    .item-props-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary-hover);
+      border-bottom: 1px dashed rgba(5, 150, 105, 0.25);
+      padding-bottom: 4px;
+    }
+    .item-props-head select {
+      width: auto !important;
+      margin: 0 !important;
+      padding: 2px 6px !important;
+      font-size: 11px;
     }
 
     .fr-free {
@@ -1402,7 +1569,30 @@
       border-collapse: collapse;
       text-align: center;
     }
-    td { border: 1.2px solid #000; padding: 4px; height: 9mm; }
+    table.fixed-cols { table-layout: fixed; }
+    td { border: 1.2px solid #000; padding: 4px; height: 9mm; position: relative; word-break: break-word; }
+    .tbl-col-resizer {
+      position: absolute;
+      left: -4px;
+      top: 0;
+      bottom: 0;
+      width: 8px;
+      cursor: col-resize;
+      z-index: 6;
+      touch-action: none;
+    }
+    .page[dir="ltr"] .tbl-col-resizer { left: auto; right: -4px; }
+    .tbl-col-resizer:hover::after,
+    .tbl-col-resizer.dragging::after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 2px;
+      bottom: 2px;
+      width: 2.5px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
 
     .num {
       width: 20px;
@@ -2074,15 +2264,18 @@
       #radialMenu,
       #radialCharge,
       .line-btn,
+      .item-rs,
       .cp-btn,
       .pg-del-btn,
       .col-resizer,
+      .tbl-col-resizer,
       .im b,
       .im u,
       .im > .tb,
       .fh,
       #dGhost,
       #dMark,
+      #multiBar,
       dialog,
       #toast {
         display: none !important;
@@ -2120,15 +2313,17 @@
         visibility: hidden !important;
       }
       .sel { outline: 0 !important; }
-      .fr-b.on, .fr-free.on {
+      .fr-b.on, .fr-b.on-item, .fr-b.multi-sel, .fr-free.on, .fr-free.multi-sel {
         background: #fff !important;
         box-shadow: none !important;
       }
+      .fr-b.multi-sel::before, .fr-free.multi-sel::before { display: none !important; }
+      [data-p].p-multi-sel { background: transparent !important; box-shadow: none !important; }
       .im.tx:not(.boxed) {
         border: 0;
         outline: 0 !important;
       }
-      [data-p]:hover, [data-p]:focus {
+      [data-p]:hover, [data-p]:focus, [data-p].p-active {
         background: transparent !important;
         box-shadow: none !important;
       }
@@ -2514,6 +2709,14 @@
     </div>
   </dialog>
 
+  <!-- نوار ابزار چندانتخابی -->
+  <div id="multiBar" role="toolbar" aria-label="عملیات روی موارد انتخاب‌شده">
+    <span id="multiCount">۰ مورد انتخاب شده</span>
+    <button type="button" class="mb-copy" id="mbCopy">کپی</button>
+    <button type="button" class="mb-del" id="mbDel">حذف</button>
+    <button type="button" id="mbClear" title="لغو انتخاب (Esc)">لغو ×</button>
+  </div>
+
   <!-- اعلان شناور -->
   <div id="toast" role="status" aria-live="polite"></div>
 
@@ -2609,6 +2812,7 @@
       size: 14,
       border: 'double',
       useScore: false,
+      showLabels: false,
       data: '',
       logo: '',
       hCols: [33.33, 33.34, 33.33],
@@ -2634,6 +2838,8 @@
 
     let S = fresh();
     let sel = -1;
+    let selItem = -1;
+    let selTblCol = 0;
     let key = false;
     let hdSel = 0;
     let hist = [];
@@ -2643,7 +2849,216 @@
     let last = '';
     let lastFocus = null;
     let activePath = '';
+    let activeHeaderPath = '';
+    let multiSel = new Set();
+    let multiSelP = new Set();
+    let lastClickPos = null;
     let isDirty = false;
+
+    const getLastAnchorPos = (w = 180) => {
+      const z = window.__effZoom || 1;
+      const pages = [...M.querySelectorAll('.page')];
+      const clampOnPage = (pg, rx, ry) => ({
+        page: +pg.dataset.n || 0,
+        x: Math.round(Math.max(16, Math.min(rx, Math.max(16, pg.clientWidth - w - 16)))),
+        y: Math.round(Math.max(16, Math.min(ry, Math.max(16, pg.clientHeight - 70))))
+      });
+
+      // 1) آخرین تکست‌باکس یا بخش انتخاب‌شده
+      let anchorEl = null;
+      if (activePath) anchorEl = M.querySelector(`[data-p="${CSS.escape(activePath)}"]`);
+      if (!anchorEl && sel >= 0) {
+        const q = selItem >= 0 ? `[data-b="${sel}"][data-j="${selItem}"]` : `[data-b="${sel}"]`;
+        anchorEl = M.querySelector(q) || M.querySelector(`[data-b="${sel}"]`);
+      }
+      if (!anchorEl && multiSel.size > 0) {
+        const els = getMultiDomEls();
+        if (els.length) anchorEl = els[els.length - 1];
+      }
+      if (anchorEl) {
+        const pg = anchorEl.closest('.page');
+        if (pg) {
+          const pr = pg.getBoundingClientRect();
+          const ar = anchorEl.getBoundingClientRect();
+          return clampOnPage(pg, (ar.left - pr.left) / z, (ar.top - pr.top) / z + 18);
+        }
+      }
+
+      // 2) آخرین نقطه‌ای که کاربر روی صفحه کلیک کرده
+      if (lastClickPos && pages[lastClickPos.page]) {
+        return clampOnPage(pages[lastClickPos.page], lastClickPos.x, lastClickPos.y);
+      }
+
+      // 3) صفحه فعلی قابل مشاهده در دید کاربر
+      const mid = M.getBoundingClientRect().top + M.clientHeight / 2;
+      const visIdx = Math.max(0, pages.findIndex(p => p.getBoundingClientRect().bottom > mid));
+      const pg = pages[visIdx] || pages[0];
+      if (pg) return clampOnPage(pg, 60, 220);
+      return { page: 0, x: 60, y: 220 };
+    };
+
+    const getMultiCount = () => multiSel.size + multiSelP.size;
+
+    const parseMultiKeys = () => {
+      const raw = [...multiSel].map(k => {
+        const [b, j] = k.split(':').map(Number);
+        return { b, j };
+      }).filter(x => !isNaN(x.b) && S.blocks[x.b] && (x.j === -1 || S.blocks[x.b].items?.[x.j]));
+      const wholeSet = new Set(raw.filter(x => x.j === -1).map(x => x.b));
+      return raw.filter(x => x.j === -1 || !wholeSet.has(x.b));
+    };
+
+    const getMultiDomEls = () => {
+      const out = [];
+      parseMultiKeys().forEach(({ b, j }) => {
+        const q = j >= 0 ? `[data-b="${b}"][data-j="${j}"]` : `[data-b="${b}"]`;
+        out.push(...M.querySelectorAll(q));
+      });
+      return out;
+    };
+
+    const syncMultiUI = () => {
+      // پاک‌سازی کلیدهای نامعتبر
+      for (const k of [...multiSel]) {
+        const [b, j] = k.split(':').map(Number);
+        if (!S.blocks[b] || (j >= 0 && !S.blocks[b].items?.[j])) multiSel.delete(k);
+      }
+      for (const p of [...multiSelP]) {
+        if (get(p) === undefined) multiSelP.delete(p);
+      }
+      M.querySelectorAll('[data-b].multi-sel').forEach(el => el.classList.remove('multi-sel'));
+      getMultiDomEls().forEach(el => el.classList.add('multi-sel'));
+      M.querySelectorAll('[data-p].p-multi-sel').forEach(el => el.classList.remove('p-multi-sel'));
+      multiSelP.forEach(p => {
+        const el = M.querySelector(`[data-p="${CSS.escape(p)}"]`);
+        if (el) el.classList.add('p-multi-sel');
+      });
+      const cnt = getMultiCount();
+      document.body.classList.toggle('multi-active', cnt > 0);
+      const bar = $('#multiBar');
+      if (bar) {
+        bar.classList.toggle('show', cnt > 0);
+        $('#multiCount').textContent = `${fa(cnt)} مورد انتخاب شده`;
+        $('#mbCopy').style.display = multiSel.size > 0 ? '' : 'none';
+        $('#mbDel').style.display = multiSel.size > 0 ? '' : 'none';
+      }
+    };
+
+    const clearMultiSel = (rerender = false) => {
+      if (!multiSel.size && !multiSelP.size) return;
+      multiSel.clear();
+      multiSelP.clear();
+      syncMultiUI();
+      if (rerender) props();
+      window.__syncTextBoxUI?.();
+    };
+
+    const deleteMultiSelected = () => {
+      const items = parseMultiKeys();
+      if (!items.length) return;
+      const count = items.length;
+      items.sort((a, c) => c.b - a.b || c.j - a.j);
+      items.forEach(({ b, j }) => {
+        const blk = S.blocks[b];
+        if (!blk) return;
+        if (j === -1 || !blk.items || blk.items.length <= 1) {
+          S.blocks.splice(b, 1);
+        } else {
+          blk.items.splice(j, 1);
+          if (blk.t === 'match' && Array.isArray(blk.leftItems) && blk.leftItems.length > 1 && j < blk.leftItems.length) {
+            blk.leftItems.splice(j, 1);
+          }
+        }
+      });
+      S.blocks.forEach(blk => {
+        if (!blk.items) return;
+        blk.items.forEach((x, idx) => { x.num = fa(idx + 1) + '.'; });
+        renumMatch(blk);
+      });
+      multiSel.clear();
+      multiSelP.clear();
+      sel = -1;
+      selItem = -1;
+      relabel();
+      done();
+      notify(`${fa(count)} مورد انتخاب‌شده حذف شد.`);
+    };
+
+    const copyMultiSelected = () => {
+      const items = parseMultiKeys();
+      if (!items.length) return;
+      const count = items.length;
+      items.sort((a, c) => c.b - a.b || c.j - a.j);
+      items.forEach(({ b, j }) => {
+        const blk = S.blocks[b];
+        if (!blk) return;
+        if (j === -1 || !blk.items) {
+          const copy = JSON.parse(JSON.stringify(blk));
+          S.blocks.splice(b + 1, 0, copy);
+        } else {
+          const copy = JSON.parse(JSON.stringify(blk.items[j]));
+          blk.items.splice(j + 1, 0, copy);
+          if (blk.t === 'match' && Array.isArray(blk.leftItems) && j < blk.leftItems.length) {
+            blk.leftItems.splice(j + 1, 0, JSON.parse(JSON.stringify(blk.leftItems[j])));
+          }
+        }
+      });
+      S.blocks.forEach(blk => {
+        if (!blk.items) return;
+        blk.items.forEach((x, idx) => { x.num = fa(idx + 1) + '.'; });
+        renumMatch(blk);
+      });
+      multiSel.clear();
+      multiSelP.clear();
+      relabel();
+      done();
+      notify(`${fa(count)} مورد انتخاب‌شده کپی شد.`);
+    };
+
+    const applyMultiStyle = (prop, val, toggle = false) => {
+      const targets = parseMultiKeys();
+      const pPaths = new Set([...multiSelP]);
+      if (['color', 'bold', 'italic', 'underline', 'align', 'dir'].includes(prop)) {
+        getMultiDomEls().forEach(el => {
+          el.querySelectorAll('[data-p]').forEach(pe => { if (pe.dataset.p) pPaths.add(pe.dataset.p); });
+        });
+      }
+      if (['font', 'fs', 'lh', 'height'].includes(prop)) {
+        targets.forEach(({ b, j }) => {
+          const blk = S.blocks[b];
+          if (!blk) return;
+          const obj = (j >= 0 && blk.items?.[j]) ? blk.items[j] : blk;
+          if (prop === 'font') obj.font = val || undefined;
+          else if (prop === 'fs') obj.fs = val ? Math.max(8, Math.min(36, +val || S.size)) : undefined;
+          else if (prop === 'lh') obj.lh = val ? Math.max(1, Math.min(3, +val || S.lh)) : undefined;
+          else if (prop === 'height') {
+            if (j >= 0 && blk.items?.[j]) {
+              if (blk.t === 'long' || blk.t === 'formula') obj.h = val ? Math.max(12, Math.min(700, +val || 92)) : 92;
+              else obj.minH = val ? Math.max(20, Math.min(700, +val || 40)) : undefined;
+            } else if (blk.t === 'box') {
+              blk.h = val ? Math.max(20, Math.min(700, +val || 90)) : 90;
+            } else if (blk.items) {
+              blk.items.forEach(it => {
+                if (blk.t === 'long' || blk.t === 'formula') it.h = val ? Math.max(12, Math.min(700, +val || 92)) : 92;
+                else it.minH = val ? Math.max(20, Math.min(700, +val || 40)) : undefined;
+              });
+            }
+          }
+        });
+      }
+      if (pPaths.size > 0 && prop !== 'height') {
+        S.pStyle = S.pStyle || {};
+        pPaths.forEach(p => {
+          const cur = S.pStyle[p] ? { ...S.pStyle[p] } : {};
+          if (toggle) cur[prop] = cur[prop] === val ? '' : val;
+          else if (val === '' || val === undefined || val === null || val === false) delete cur[prop];
+          else cur[prop] = val;
+          if (isPStyleEmpty(cur)) delete S.pStyle[p];
+          else S.pStyle[p] = cur;
+        });
+      }
+      done();
+    };
 
     // بازیابی وضعیت از حافظه مرورگر
     try {
@@ -2744,10 +3159,17 @@
 
     const pStyleAttr = p => {
       const st = S.pStyle?.[p];
-      if (!st || (!st.align && !st.dir)) return '';
+      if (!st || (!st.align && !st.dir && !st.font && !st.fs && !st.lh && !st.color && !st.bold && !st.italic && !st.underline)) return '';
       const css = [];
       if (st.align) css.push(`text-align:${st.align}`);
       if (st.dir) css.push(`direction:${st.dir}`, 'unicode-bidi:isolate');
+      if (st.font) css.push(`font-family:"${String(st.font).replace(/["\\;<>]/g, '')}", var(--f)`);
+      if (st.fs) css.push(`font-size:${Number(st.fs)}px`);
+      if (st.lh) css.push(`line-height:${Number(st.lh)}`);
+      if (st.color && /^#[0-9a-fA-F]{3,8}$/.test(st.color)) css.push(`color:${st.color}`);
+      if (st.bold) css.push('font-weight:bold');
+      if (st.italic) css.push('font-style:italic');
+      if (st.underline) css.push('text-decoration:underline');
       return `${st.align ? 'class="p-aligned" ' : ''}style="${css.join(';')}"`;
     };
 
@@ -2766,7 +3188,8 @@
     ) || 0);
 
     function smartMcCols(b, x) {
-      if (b.cols && b.cols !== 'auto') return Number(b.cols) || 4;
+      const effCols = (x?.cols !== undefined && x.cols !== '') ? x.cols : b.cols;
+      if (effCols && effCols !== 'auto') return Number(effCols) || 4;
       const maxLen = Math.max(...(x.o || []).map(o => String(o || '').replace(/\$[^$]+\$/g, '1234').trim().length));
       if (maxLen > 34) return 1;
       if (maxLen > 14) return 2;
@@ -2788,12 +3211,22 @@
         ? { box: !!x.box, line: !!x.line, dy: x.dy, f: x.f.filter(Boolean) }
         : { box: false, f: [x] })));
       if (!Array.isArray(S.hCols) || S.hCols.length !== S.h.length) S.hCols = eqCols(S.h.length);
+      S.hFont = S.hFont ? String(S.hFont).replace(/["\\;<>]/g, '').trim() : '';
+      S.hSize = S.hSize ? Math.max(8, Math.min(28, Number(S.hSize) || 0)) : undefined;
+      if (!Array.isArray(S.hColStyle)) S.hColStyle = [];
+      S.hColStyle = S.h.map((_, idx) => {
+        const cs = S.hColStyle[idx];
+        return {
+          font: cs?.font ? String(cs.font).replace(/["\\;<>]/g, '').trim() : '',
+          fs: cs?.fs ? Math.max(8, Math.min(28, Number(cs.fs) || 0)) : undefined
+        };
+      });
       S.margin = Math.max(2, Math.min(25, Number(S.margin) || 10));
       if (S.corners !== 'sharp') S.corners = 'round';
       if (!['', 'right', 'center', 'left', 'justify'].includes(S.align || '')) S.align = '';
       if (S.dir !== 'ltr') S.dir = 'rtl';
       if (!S.pStyle || typeof S.pStyle !== 'object' || Array.isArray(S.pStyle)) S.pStyle = {};
-      S.showLabels = S.showLabels !== false;
+      S.showLabels = S.showLabels === true;
       S.showPageNo = S.showPageNo !== false;
       S.lh = Math.max(1, Math.min(3, Number(S.lh) || 1.75));
       if (!Array.isArray(S.blocks)) S.blocks = [];
@@ -2825,6 +3258,10 @@
       S.blocks.forEach(b => (b.items || []).forEach(x => {
         if (x.p !== undefined) x.p = Number(x.p) || 0;
         if (x.h !== undefined) x.h = Number(x.h) || 28;
+        if (x.minH !== undefined && x.minH !== '') x.minH = Math.max(20, Math.min(700, Number(x.minH) || 0)) || undefined;
+        if (x.fs !== undefined && x.fs !== '') x.fs = Math.max(8, Math.min(28, Number(x.fs) || 0)) || undefined;
+        if (x.lh !== undefined && x.lh !== '') x.lh = Math.max(1, Math.min(3, Number(x.lh) || 0)) || undefined;
+        if (x.font) x.font = String(x.font).replace(/["\\;<>]/g, '').trim();
       }));
 
       let secIdx = 0;
@@ -2857,6 +3294,11 @@
         if (b.t === 'table') {
           if (!Array.isArray(b.trows) || !b.trows.length) b.trows = [['']];
           b.trows = b.trows.map(r => Array.from({ length: b.items.length }, (_, c) => String((Array.isArray(r) ? r[c] : '') ?? '')));
+          if (b.tblHeadText === undefined) b.tblHeadText = 'عنوان جدول';
+          if (Array.isArray(b.tCols)) {
+            if (b.tCols.length !== b.items.length) b.tCols = undefined;
+            else b.tCols = b.tCols.map(v => Math.max(8, Number(v) || (100 / b.items.length)));
+          }
         }
         if (b.t === 'match') {
           const nr = b.items.length;
@@ -2904,7 +3346,7 @@
         }];
       }
 
-      const hasBadge = S.showLabels !== false && String(b.label ?? '').trim() !== '';
+      const hasBadge = S.showLabels === true && String(b.label ?? '').trim() !== '';
 
       const wrap = (h, first, j, sepFlag = false) => {
         const badgeHtml = first && hasBadge ? `<div class="sec-badge">${E(p + '.label', false, true)}</div>` : '';
@@ -2913,7 +3355,10 @@
         const scHtml = hasBadge ? `<div class="sc">${badgeHtml}</div>` : '';
         const headHtml = first ? `<div class="tt">${E(p + '.title')}${S.useScore ? `<span class="pts-tag">(${fa(pts(b))} ${E(p + '.unit', false, true)})</span>` : ''}</div>` : '';
         const sepBtn = !first && j != null ? `<button type="button" class="line-btn" data-sep="${p}.items.${j}.sep" title="افزودن یا حذف خط جداکننده">${sepFlag ? '− خط' : '+ خط'}</button>` : '';
-        return { sep: sepFlag, html: `${scHtml}<div class="in">${headHtml}${h}</div>${ptCol}${sepBtn}` };
+        const itemRs = j != null && b.t !== 'table' && b.t !== 'long' && b.t !== 'formula'
+          ? `<div class="item-rs" data-ih="${p}.items.${j}" title="برای تغییر ارتفاع این مورد به بالا یا پایین بکشید (دوبار کلیک: خودکار)"></div>`
+          : '';
+        return { sep: sepFlag, j, html: `${scHtml}<div class="in">${headHtml}${h}</div>${ptCol}${sepBtn}${itemRs}` };
       };
 
       const q = (j, h, c = '') => {
@@ -2922,9 +3367,16 @@
       };
 
       if (b.t === 'table') {
-        const head = `<tr>${b.items.map((_, j) => `<td style="background:#efefef;font-weight:bold">${E(p + '.items.' + j + '.q')}</td>`).join('')}</tr>`;
-        const rows = b.trows.map((row, r) => `<tr>${row.map((_, c) => `<td>${E(p + '.trows.' + r + '.' + c)}</td>`).join('')}</tr>`).join('');
-        return [wrap(`<table>${head}${rows}</table>`, true, null, false)];
+        const hasCols = Array.isArray(b.tCols) && b.tCols.length === b.items.length;
+        const colgroup = hasCols
+          ? `<colgroup>${b.tCols.map(w => `<col style="width:${Number(w).toFixed(2)}%">`).join('')}</colgroup>`
+          : '';
+        const capRow = b.tblHeadRow
+          ? `<tr class="tbl-cap-row"><td colspan="${b.items.length}" style="background:#e2e8f0;font-weight:bold">${E(p + '.tblHeadText')}</td></tr>`
+          : '';
+        const head = `<tr>${b.items.map((_, j) => `<td data-tc="${j}" style="background:#efefef;font-weight:bold">${E(p + '.items.' + j + '.q')}${j < b.items.length - 1 ? `<div class="tbl-col-resizer" data-tb="${i}" data-tcol="${j}" title="برای تغییر عرض ستون بکشید (دوبار کلیک: حالت خودکار)"></div>` : ''}</td>`).join('')}</tr>`;
+        const rows = b.trows.map((row, r) => `<tr>${row.map((_, c) => `<td data-tc="${c}">${E(p + '.trows.' + r + '.' + c)}</td>`).join('')}</tr>`).join('');
+        return [wrap(`<table class="${hasCols ? 'fixed-cols' : ''}">${colgroup}${capRow}${head}${rows}</table>`, true, null, false)];
       }
 
       if (b.t === 'match') {
@@ -2979,9 +3431,10 @@
             `<div class="short-row">${E(r + '.q')}<span class="short-line"></span></div>
              <div class="ans">${E(r + '.a')}</div>`);
         } else {
+          const effStyle = (x.style !== undefined && x.style !== '') ? (x.style === 'plain' ? '' : x.style) : b.style;
           h = q(j,
             `${E(r + '.q')}
-             <div class="sp ${b.style === 'lines' ? 'lines' : ''}" style="height:${x.h ?? 92}px;min-height:${x.h ?? 92}px;--ls:${b.ls || 8}">
+             <div class="sp ${effStyle === 'lines' ? 'lines' : ''}" style="height:${x.h ?? 92}px;min-height:${x.h ?? 92}px;--ls:${b.ls || 8}">
                <div class="ans" style="background:#fff">${E(r + '.a')}</div>
              </div>
              <div class="rs" data-h="${r}.h" title="برای تغییر فضای پاسخ بکشید">═══</div>`);
@@ -2994,11 +3447,22 @@
       const n = S.h.length;
       const logoCol = Math.floor((n - 1) / 2);
       const cols = S.hCols.map(v => v.toFixed(2) + '%').join(' ');
+      const hdCss = [`grid-template-columns:${cols}`];
+      if (S.hFont) hdCss.push(`font-family:"${String(S.hFont).replace(/["\\;<>]/g, '')}", var(--f)`);
+      if (S.hSize) hdCss.push(`font-size:${Number(S.hSize)}px`);
+      const colStyle = c => {
+        const cs = S.hColStyle?.[c];
+        if (!cs || (!cs.font && !cs.fs)) return '';
+        const parts = [];
+        if (cs.font) parts.push(`font-family:"${String(cs.font).replace(/["\\;<>]/g, '')}", var(--f)`);
+        if (cs.fs) parts.push(`font-size:${Number(cs.fs)}px`);
+        return ` style="${parts.join(';')}"`;
+      };
       const col = c => S.h[c].map((row, r) => row.line
         ? `<div class="hr-line" data-c="${c}" data-r="${r}" style="margin-top:${4 + (row.dy || 0)}px" title="برای بالا و پایین بردن بکشید؛ دوبار کلیک: حذف"></div>`
         : `<div class="hr${row.box ? ' box' : ''}">${row.f.map((_, i) => `<div>${E(`h.${c}.${r}.f.${i}.l`)} ${E(`h.${c}.${r}.f.${i}.v`)}</div>`).join('')}</div>`
       ).join('');
-      return `<div class="hd" style="grid-template-columns:${cols}">${S.h.map((_, c) => `<div class="hd-col${c === logoCol ? ' mid' : ''}">${c === logoCol && S.logo ? `<img src="${S.logo}" alt="لوگو">` : ''}${col(c)}${c < n - 1 ? `<div class="col-resizer" data-col="${c}" title="برای تغییر عرض ستون بکشید"></div>` : ''}</div>`).join('')}</div>`;
+      return `<div class="hd" style="${hdCss.join(';')}">${S.h.map((_, c) => `<div class="hd-col${c === logoCol ? ' mid' : ''}"${colStyle(c)}>${c === logoCol && S.logo ? `<img src="${S.logo}" alt="لوگو">` : ''}${col(c)}${c < n - 1 ? `<div class="col-resizer" data-col="${c}" title="برای تغییر عرض ستون بکشید"></div>` : ''}</div>`).join('')}</div>`;
     }
 
     function feedbackHtml() {
@@ -3091,7 +3555,20 @@
           if (b.dir) { d.dir = b.dir; d.style.direction = b.dir; }
           if (b.lh) d.style.lineHeight = b.lh;
           if (b.font) d.style.fontFamily = `"${String(b.font).replace(/["\\;<>]/g, '')}", var(--f)`;
-          if (i === sel) d.classList.add('on');
+          if (frag.j != null) {
+            d.dataset.j = frag.j;
+            const it = b.items?.[frag.j];
+            if (it) {
+              if (it.fs) d.style.fontSize = it.fs + 'px';
+              if (it.lh) d.style.lineHeight = it.lh;
+              if (it.font) d.style.fontFamily = `"${String(it.font).replace(/["\\;<>]/g, '')}", var(--f)`;
+              if (it.minH) d.style.minHeight = it.minH + 'px';
+            }
+          }
+          if (i === sel) {
+            d.classList.add('on');
+            if (frag.j != null && frag.j === selItem && b.items && b.items.length > 1) d.classList.add('on-item');
+          }
           d.innerHTML = frag.html + '<span class="drag" title="کشیدن برای جابه‌جایی">⠿</span>';
           body.append(d);
 
@@ -3178,32 +3655,65 @@
         btn.classList.toggle('active', btn.dataset.border === (S.border || 'double'));
       });
 
+      if (activePath) {
+        const activeEl = m.querySelector(`[data-p="${CSS.escape(activePath)}"]`);
+        if (activeEl) activeEl.classList.add('p-active');
+      }
+      syncMultiUI();
       props();
+      window.__syncHeaderFontUI?.();
+      window.__syncTextBoxUI?.();
     }
 
-    // اعمال چینش و جهت روی فقط باکس متن انتخاب‌شده (نه کل سؤال)
-    const applyTextBoxStyle = (prop, val) => {
+    const isPStyleEmpty = st => !st || (!st.align && !st.dir && !st.font && !st.fs && !st.lh && !st.color && !st.bold && !st.italic && !st.underline);
+
+    $('#mbCopy').onclick = copyMultiSelected;
+    $('#mbDel').onclick = deleteMultiSelected;
+    $('#mbClear').onclick = () => clearMultiSel(true);
+
+    // اعمال استایل جداگانه روی تکست‌باکس انتخاب‌شده (یا همه موارد چندانتخابی)
+    const setTextBoxProp = (prop, val, toggle = false) => {
+      if (getMultiCount() > 0) {
+        applyMultiStyle(prop, val, toggle);
+        return;
+      }
       const targetPath = activePath || lastFocus?.dataset?.p || '';
-      if (!targetPath) {
-        notify('ابتدا روی یکی از باکس‌های متن (مثلاً عنوان یا یکی از گزینه‌ها) کلیک کنید.');
+      if (!targetPath || get(targetPath) === undefined) {
+        notify('ابتدا روی یکی از تکست‌باکس‌های برگه کلیک کنید.');
         return;
       }
       if (!S.pStyle || typeof S.pStyle !== 'object') S.pStyle = {};
       const cur = S.pStyle[targetPath] ? { ...S.pStyle[targetPath] } : {};
-      cur[prop] = cur[prop] === val ? '' : val;
-      if (!cur.align && !cur.dir) delete S.pStyle[targetPath];
-      else S.pStyle[targetPath] = cur;
-
-      const domEl = M.querySelector(`[data-p="${CSS.escape(targetPath)}"]`);
-      if (domEl) {
-        domEl.classList.toggle('p-aligned', !!cur.align);
-        domEl.style.textAlign = cur.align || '';
-        domEl.style.direction = cur.dir || '';
-        domEl.style.unicodeBidi = cur.dir ? 'isolate' : '';
+      if (toggle) {
+        cur[prop] = cur[prop] === val ? '' : val;
+      } else {
+        if (val === '' || val === undefined || val === null || val === false) delete cur[prop];
+        else cur[prop] = val;
       }
-      commit();
-      updateAlignUI();
+      if (isPStyleEmpty(cur)) delete S.pStyle[targetPath];
+      else S.pStyle[targetPath] = cur;
+      done();
     };
+
+    const resetActiveTextBoxStyle = () => {
+      const targetPath = activePath || lastFocus?.dataset?.p || '';
+      if (!targetPath) return notify('ابتدا روی یک تکست‌باکس کلیک کنید.');
+      if (S.pStyle && S.pStyle[targetPath]) {
+        delete S.pStyle[targetPath];
+        done();
+        notify('استایل این تکست‌باکس بازنشانی شد.');
+      }
+    };
+
+    const getActiveTextBoxLabel = () => {
+      const targetPath = activePath || lastFocus?.dataset?.p || '';
+      if (!targetPath || get(targetPath) === undefined) return '';
+      const rawTxt = String(get(targetPath) || '').replace(/<[^>]*>/g, '').trim();
+      return rawTxt ? (rawTxt.length > 22 ? rawTxt.slice(0, 22) + '…' : rawTxt) : 'تکست‌باکس خالی';
+    };
+
+    // اعمال چینش و جهت روی فقط باکس متن انتخاب‌شده (نه کل سؤال)
+    const applyTextBoxStyle = (prop, val) => setTextBoxProp(prop, val, true);
 
     const getActiveAlignDir = () => {
       const targetPath = activePath || lastFocus?.dataset?.p || '';
@@ -3248,8 +3758,57 @@
         `<div class="row"><span>${T[x.t][0]} (${fa(x.items.length)} مورد)</span><b>${fa(pts(x))}</b></div>`
       ).join('') || '<span class="hint">هنوز سؤالی اضافه نشده است.</span>';
 
+      const tbPath = activePath || lastFocus?.dataset?.p || '';
+      const hasTb = !!(tbPath && get(tbPath) !== undefined);
+      const tbSt = hasTb ? (S.pStyle?.[tbPath] || {}) : {};
+      const tbCardHtml = hasTb ? `<div class="item-props-card" style="margin-bottom:6px">
+        <div class="item-props-head"><span>تکست‌باکس: «${esc(getActiveTextBoxLabel())}»</span><button type="button" data-tb-reset="1" style="padding:2px 6px;min-height:22px;font-size:10.5px">بازنشانی</button></div>
+        <label>قلم این تکست‌باکس<input data-tbk="font" list="fl" value="${esc(tbSt.font || '')}" placeholder="ارث از بخش / برگه"></label>
+        <div class="btn-row">
+          <label>اندازه قلم<input type="number" data-tbk="fs" min="8" max="36" value="${tbSt.fs ?? ''}" placeholder="${S.size}"></label>
+          <label>فاصله خطوط<input type="number" data-tbk="lh" min="1" max="3" step="0.05" value="${tbSt.lh ?? ''}" placeholder="${S.lh}"></label>
+        </div>
+        <div class="icon-bar cols-4" style="margin-top:2px">
+          <button type="button" data-tbt="bold" class="${tbSt.bold ? 'active-toggle' : ''}" title="پررنگ کردن کل این تکست‌باکس"><b>B</b></button>
+          <button type="button" data-tbt="italic" class="${tbSt.italic ? 'active-toggle' : ''}" title="ایتالیک کردن کل این تکست‌باکس"><i>I</i></button>
+          <button type="button" data-tbt="underline" class="${tbSt.underline ? 'active-toggle' : ''}" title="خط زیر کل این تکست‌باکس"><u>U</u></button>
+          <label style="margin:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;cursor:pointer;min-height:34px" title="رنگ کل این تکست‌باکس">
+            <input type="color" data-tbk="color" value="${esc(tbSt.color || '#000000')}" style="width:22px;height:22px;padding:0;border:0;background:transparent;cursor:pointer">
+          </label>
+        </div>
+      </div>` : '';
+
+      const mCnt = getMultiCount();
+      const multiCardHtml = mCnt > 0 ? `<div class="item-props-card" style="margin-bottom:8px;background:rgba(209,250,229,0.85);border-color:#059669">
+        <div class="item-props-head"><span>تنظیمات گروهی (${fa(mCnt)} مورد انتخاب‌شده)</span><button type="button" data-ms-clear="1" style="padding:2px 6px;min-height:22px;font-size:10.5px">لغو</button></div>
+        <label>قلم برای همه انتخاب‌شده‌ها<input data-msk="font" list="fl" placeholder="تغییر قلم همه"></label>
+        <div class="btn-row">
+          <label>اندازه قلم<input type="number" data-msk="fs" min="8" max="36" placeholder="${S.size}"></label>
+          <label>فاصله خطوط<input type="number" data-msk="lh" min="1" max="3" step="0.05" placeholder="${S.lh}"></label>
+        </div>
+        ${multiSel.size > 0 ? `<label>ارتفاع برای همه انتخاب‌شده‌ها (پیکسل)<input type="number" data-msk="height" min="12" max="700" placeholder="خالی = خودکار"></label>` : ''}
+        <div class="icon-bar cols-4" style="margin-top:2px">
+          <button type="button" data-mst="bold" title="پررنگ همه"><b>B</b></button>
+          <button type="button" data-mst="italic" title="ایتالیک همه"><i>I</i></button>
+          <button type="button" data-mst="underline" title="زیرخط همه"><u>U</u></button>
+          <label style="margin:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;cursor:pointer;min-height:34px" title="رنگ متن همه">
+            <input type="color" data-msk="color" value="#000000" style="width:22px;height:22px;padding:0;border:0;background:transparent;cursor:pointer">
+          </label>
+        </div>
+        <div class="icon-bar cols-5">
+          <button type="button" data-msa="right" title="راست‌چین همه"><svg viewBox="0 0 24 24"><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="12" x2="9" y2="12"/><line x1="21" y1="18" x2="5" y2="18"/></svg></button>
+          <button type="button" data-msa="center" title="وسط‌چین همه"><svg viewBox="0 0 24 24"><line x1="21" y1="6" x2="3" y2="6"/><line x1="18" y1="12" x2="6" y2="12"/><line x1="20" y1="18" x2="4" y2="18"/></svg></button>
+          <button type="button" data-msa="left" title="چپ‌چین همه"><svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="19" y2="18"/></svg></button>
+          <button type="button" data-msd="rtl" title="راست‌به‌چپ همه"><svg viewBox="0 0 24 24"><path d="M10 15V7a3 3 0 0 0-3-3H6"/><path d="M10 7H6"/><path d="M14 4v11"/><path d="M19 19H5"/><path d="m8 16-3 3 3 3"/></svg></button>
+          <button type="button" data-msd="ltr" title="چپ‌به‌راست همه"><svg viewBox="0 0 24 24"><path d="M10 4v11"/><path d="M14 4v11"/><path d="M10 4H7a3 3 0 0 0 0 6h3"/><path d="M5 19h14"/><path d="m16 16 3 3-3 3"/></svg></button>
+        </div>
+        ${multiSel.size > 0 ? `<div class="btn-row"><button type="button" class="pri" data-ms-copy="1">کپی همه</button><button type="button" class="danger" data-ms-del="1">حذف همه</button></div>` : ''}
+      </div>` : '';
+
       let h = '';
+      if (mCnt > 0) h += multiCardHtml;
       if (b && T[b.t]) {
+        if (mCnt === 0) h += tbCardHtml;
         h = `<div style="font-weight:700;color:var(--primary-hover);margin-bottom:4px">${T[b.t][0]}</div>`;
         if (b.t === 'line') {
           const st = b.lineStyle || 'solid';
@@ -3309,6 +3868,55 @@
         }
 
         if (b.items) {
+          if (b.t !== 'table' && b.items.length > 0) {
+            if (selItem < 0 || selItem >= b.items.length) selItem = 0;
+            const it = b.items[selItem];
+            const itemPicker = b.items.length > 1
+              ? `<select data-sel-item="1" title="انتخاب مورد داخل گروه">${b.items.map((_, j) => `<option value="${j}" ${j === selItem ? 'selected' : ''}>مورد ${fa(j + 1)}</option>`).join('')}</select>`
+              : `<span>مورد ${fa(selItem + 1)}</span>`;
+            h += `<div class="item-props-card">
+              <div class="item-props-head"><span>تنظیمات جداگانه این مورد</span>${itemPicker}</div>`;
+            if (b.t === 'long' || b.t === 'formula') {
+              h += `<label>ارتفاع فضای پاسخ این مورد (پیکسل)<input type="number" data-ik="h" min="12" max="700" value="${Math.round(it.h ?? 92)}"></label>
+              <label>فضای پاسخ این مورد
+                <select data-ik="style">
+                  <option value="" ${!it.style ? 'selected' : ''}>ارث از گروه</option>
+                  <option value="plain" ${it.style === 'plain' ? 'selected' : ''}>سفید (ساده)</option>
+                  <option value="lines" ${it.style === 'lines' ? 'selected' : ''}>خط‌دار</option>
+                </select>
+              </label>`;
+            } else {
+              h += `<label>ارتفاع این مورد (پیکسل، خالی = خودکار)<input type="number" data-ik="minH" min="20" max="700" value="${it.minH ? Math.round(it.minH) : ''}" placeholder="خودکار"></label>`;
+            }
+            if (b.t === 'mc') {
+              h += `<label>چیدمان گزینه‌های این مورد
+                <select data-ik="cols">
+                  <option value="" ${it.cols === undefined || it.cols === '' ? 'selected' : ''}>ارث از گروه</option>
+                  <option value="auto" ${it.cols === 'auto' ? 'selected' : ''}>خودکار (هوشمند)</option>
+                  <option value="4" ${it.cols == 4 ? 'selected' : ''}>۴ ستونه</option>
+                  <option value="2" ${it.cols == 2 ? 'selected' : ''}>۲ ستونه</option>
+                  <option value="1" ${it.cols == 1 ? 'selected' : ''}>۱ ستونه</option>
+                </select>
+              </label>`;
+            }
+            h += `<label>قلم این مورد (خالی = قلم گروه)<input data-ik="font" list="fl" value="${esc(it.font || '')}" placeholder="${esc(b.font || S.font)}"></label>
+            <div class="btn-row">
+              <label>اندازه قلم<input type="number" data-ik="fs" min="8" max="28" value="${it.fs ?? ''}" placeholder="${b.fs || S.size}"></label>
+              <label>فاصله خطوط<input type="number" data-ik="lh" min="1" max="3" step="0.05" value="${it.lh ?? ''}" placeholder="${b.lh || S.lh}"></label>
+            </div>`;
+            if (b.items.length > 1) {
+              h += `<div class="btn-row">
+                <button type="button" data-do="itemUp">↑ مورد به بالا</button>
+                <button type="button" data-do="itemDown">↓ مورد به پایین</button>
+              </div>
+              <div class="btn-row">
+                <button type="button" data-do="itemDup">تکثیر این مورد</button>
+                <button type="button" class="danger" data-do="itemDel">حذف این مورد</button>
+              </div>
+              <button type="button" class="w" data-do="itemSplit">خارج کردن این سؤال از گروه</button>`;
+            }
+            h += `</div>`;
+          }
           if (b.t === 'mc') {
             h += `<label>چیدمان گزینه‌ها
               <select data-k="cols">
@@ -3332,13 +3940,44 @@
               b.items.map((x, j) => `<div class="row"><span>مورد ${fa(j + 1)}</span><input data-pt="blocks.${sel}.items.${j}.p" value="${fa(x.p)}"></div>`).join('');
           }
 
-          h += `<div class="btn-row">
-            <button class="pri" data-do="add">${b.t === 'match' ? '+ ستون راست' : '+ افزودن مورد'}</button>
-            <button data-do="pop">${b.t === 'match' ? '− ستون راست' : '− حذف آخر'}</button>
-          </div>`;
-
           if (b.t === 'table') {
-            h += `<div class="btn-row"><button class="pri" data-do="addRow">+ سطر جدول</button><button data-do="popRow">− سطر جدول</button></div>`;
+            selTblCol = Math.max(0, Math.min(selTblCol, b.items.length - 1));
+            const isAutoCols = !Array.isArray(b.tCols) || b.tCols.length !== b.items.length;
+            h += `<div class="item-props-card">
+              <div class="item-props-head"><span>تنظیمات جدول</span><span>${fa(b.items.length)} ستون × ${fa(b.trows.length)} سطر</span></div>
+              <label class="switch-card">
+                <div><span>سطر عنوان سراسری جدول</span><small>یک ردیف عنوان در بالای کل جدول</small></div>
+                <input type="checkbox" data-k="tblHeadRow" ${b.tblHeadRow ? 'checked' : ''}>
+              </label>
+              <div class="btn-row">
+                <button type="button" class="pri" data-do="add">+ افزودن ستون</button>
+                <button type="button" data-do="pop">− حذف ستون آخر</button>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="pri" data-do="addRow">+ افزودن سطر</button>
+                <button type="button" data-do="popRow">− حذف سطر آخر</button>
+              </div>
+              ${b.items.length > 1 ? `
+                <label>جابه‌جایی ستون‌ها
+                  <select data-sel-tcol="1">${b.items.map((x, c) => {
+                    const txt = String(x.q || '').replace(/<[^>]*>/g, '').trim();
+                    const lbl = txt ? `ستون ${fa(c + 1)}: ${txt.slice(0, 14)}` : `ستون ${fa(c + 1)}`;
+                    return `<option value="${c}" ${c === selTblCol ? 'selected' : ''}>${esc(lbl)}</option>`;
+                  }).join('')}</select>
+                </label>
+                <div class="btn-row">
+                  <button type="button" data-do="tblColRight">→ انتقال به راست</button>
+                  <button type="button" data-do="tblColLeft">← انتقال به چپ</button>
+                </div>
+                <button type="button" class="w ${isAutoCols ? 'active-toggle' : ''}" data-do="tblAutoCols">${isAutoCols ? '✓ عرض ستون‌ها: خودکار' : 'بازگشت به عرض خودکار ستون‌ها'}</button>
+                <small class="hint">برای تغییر عرض ستون‌ها، خط بین ستون‌های ردیف عنوان را بکشید.</small>
+              ` : ''}
+            </div>`;
+          } else {
+            h += `<div class="btn-row">
+              <button type="button" class="pri" data-do="add">${b.t === 'match' ? '+ ستون راست' : '+ افزودن مورد'}</button>
+              <button type="button" data-do="pop">${b.t === 'match' ? '− ستون راست' : '− حذف آخر'}</button>
+            </div>`;
           }
           if (b.t === 'match') {
             h += `<div class="btn-row">
@@ -3358,8 +3997,22 @@
           <button data-do="dup">تکثیر بخش</button>
           <button class="danger" data-do="del">حذف بخش</button>
         </div>`;
-      } else {
-        h = '<span class="hint">برای تغییر تنظیمات، روی یکی از بخش‌های برگه کلیک کنید.</span>';
+      } else if (hasTb) {
+        const _st = getActiveAlignDir();
+        h = tbCardHtml + `<label>چینش تکست‌باکس انتخاب‌شده</label>
+        <div class="icon-bar cols-4" role="group" aria-label="چینش تکست‌باکس">
+          <button type="button" data-pa="right" class="${_st.align === 'right' ? 'active-toggle' : ''}" title="راست‌چین"><svg viewBox="0 0 24 24"><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="12" x2="9" y2="12"/><line x1="21" y1="18" x2="5" y2="18"/></svg></button>
+          <button type="button" data-pa="center" class="${_st.align === 'center' ? 'active-toggle' : ''}" title="وسط‌چین"><svg viewBox="0 0 24 24"><line x1="21" y1="6" x2="3" y2="6"/><line x1="18" y1="12" x2="6" y2="12"/><line x1="20" y1="18" x2="4" y2="18"/></svg></button>
+          <button type="button" data-pa="left" class="${_st.align === 'left' ? 'active-toggle' : ''}" title="چپ‌چین"><svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="19" y2="18"/></svg></button>
+          <button type="button" data-pa="justify" class="${_st.align === 'justify' ? 'active-toggle' : ''}" title="تراز دو طرف"><svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        </div>
+        <label>جهت تکست‌باکس انتخاب‌شده</label>
+        <div class="icon-bar cols-2" role="group" aria-label="جهت تکست‌باکس">
+          <button type="button" data-pd="rtl" class="${_st.dir === 'rtl' ? 'active-toggle' : ''}" title="راست‌به‌چپ (RTL)"><svg viewBox="0 0 24 24"><path d="M10 15V7a3 3 0 0 0-3-3H6"/><path d="M10 7H6"/><path d="M14 4v11"/><path d="M19 19H5"/><path d="m8 16-3 3 3 3"/></svg></button>
+          <button type="button" data-pd="ltr" class="${_st.dir === 'ltr' ? 'active-toggle' : ''}" title="چپ‌به‌راست (LTR)"><svg viewBox="0 0 24 24"><path d="M10 4v11"/><path d="M14 4v11"/><path d="M10 4H7a3 3 0 0 0 0 6h3"/><path d="M5 19h14"/><path d="m16 16 3 3-3 3"/></svg></button>
+        </div>`;
+      } else if (mCnt === 0) {
+        h = '<span class="hint">برای تغییر تنظیمات، روی هر تکست‌باکس یا بخش برگه کلیک کنید (نگه‌داشتن ۰٫۵ ثانیه = چندانتخابی).</span>';
       }
 
       $('#props').innerHTML = h;
@@ -3379,7 +4032,41 @@
       S.blocks.filter(b => b.items).forEach(b => { if (b.label) b.label = LETTERS[n] || ''; n++; });
     };
 
-    const add = (t, at = S.blocks.length, into = -1) => {
+    const detachItemFromGroup = (blockIdx, itemIdx, insertAt = blockIdx + 1) => {
+      const b = S.blocks[blockIdx];
+      if (!b?.items || b.items.length <= 1 || !b.items[itemIdx]) return -1;
+      const [moved] = b.items.splice(itemIdx, 1);
+      let movedLeft = null;
+      if (b.t === 'match' && Array.isArray(b.leftItems)) {
+        if (b.leftItems.length > 1 && itemIdx < b.leftItems.length) [movedLeft] = b.leftItems.splice(itemIdx, 1);
+        else movedLeft = { a: 'پاسخ مرتبط', mNumL: '۲' };
+      }
+      b.items.forEach((x, j) => { x.num = fa(j + 1) + '.'; });
+      renumMatch(b);
+      const nb = {
+        t: b.t,
+        title: b.title,
+        cols: b.cols,
+        style: b.style,
+        unit: b.unit,
+        items: [{ ...moved, num: '۱.', sep: false }]
+      };
+      if (b.ls !== undefined) nb.ls = b.ls;
+      if (b.fs !== undefined) nb.fs = b.fs;
+      if (b.font) nb.font = b.font;
+      if (b.lh !== undefined) nb.lh = b.lh;
+      if (b.t === 'match') {
+        nb.items[0].mNumR = '۱';
+        nb.leftItems = [movedLeft || { a: 'پاسخ مرتبط', mNumL: '۲' }];
+        nb.leftItems[0].mNumL = '۲';
+      }
+      const pos = Math.max(0, Math.min(S.blocks.length, insertAt));
+      S.blocks.splice(pos, 0, nb);
+      relabel();
+      return pos;
+    };
+
+    const add = (t, at = (t === 'text' && sel >= 0 && sel < S.blocks.length ? sel + 1 : S.blocks.length), into = -1) => {
       const dst = S.blocks[into];
       if (dst && dst.items && dst.t === t && t !== 'table') {
         const blk = dst;
@@ -3390,10 +4077,12 @@
         }
         blk.items.push(newIt);
         sel = into;
+        selItem = blk.items.length - 1;
         return done();
       }
       S.blocks.splice(at, 0, block(t));
       sel = at;
+      selItem = 0;
       done();
     };
 
@@ -3427,7 +4116,8 @@
       if (file) {
         if (pg) {
           const r = pg.getBoundingClientRect();
-          loadImg(file, 'free', { page: +pg.dataset.n, x: Math.max(10, e.clientX - r.left), y: Math.max(10, e.clientY - r.top) });
+          const z = window.__effZoom || 1;
+          loadImg(file, 'free', { page: +pg.dataset.n, x: Math.max(10, (e.clientX - r.left) / z), y: Math.max(10, (e.clientY - r.top) / z) });
         }
         return;
       }
@@ -3501,20 +4191,43 @@
       }
 
       const pEl = e.target.closest('[data-p]');
+      M.querySelectorAll('[data-p].p-active').forEach(x => x.classList.remove('p-active'));
       if (pEl?.dataset?.p) {
         lastFocus = pEl;
         activePath = pEl.dataset.p;
+        pEl.classList.add('p-active');
+        if (pEl.dataset.p.startsWith('h.')) {
+          activeHeaderPath = pEl.dataset.p;
+          const colIdx = +pEl.dataset.p.split('.')[1];
+          if (!isNaN(colIdx) && colIdx < S.h.length) {
+            hdSel = colIdx;
+            if ($('#hdSel')) $('#hdSel').value = hdSel;
+          }
+          window.__syncHeaderFontUI?.();
+        }
+        window.__syncTextBoxUI?.();
       }
+      const tdCell = e.target.closest('td[data-tc]');
+      if (tdCell) selTblCol = +tdCell.dataset.tc || 0;
       const f = e.target.closest('[data-b]');
       if (f) {
         sel = +f.dataset.b;
-        M.querySelectorAll('[data-b]').forEach(x => x.classList.toggle('on', +x.dataset.b === sel));
+        selItem = f.dataset.j !== undefined ? +f.dataset.j : -1;
+        const blk = S.blocks[sel];
+        const multi = !!(blk?.items && blk.items.length > 1);
+        M.querySelectorAll('[data-b]').forEach(x => {
+          const isB = +x.dataset.b === sel;
+          x.classList.toggle('on', isB);
+          x.classList.toggle('on-item', isB && multi && x.dataset.j !== undefined && +x.dataset.j === selItem);
+        });
         props();
-      } else if (!e.target.closest('.im') && !e.target.closest('.col-resizer')) {
-        if (sel !== -1 || activePath) {
+      } else if (!e.target.closest('.col-resizer')) {
+        if (!pEl && getMultiCount() > 0) clearMultiSel(false);
+        if (sel !== -1 || activePath || pEl || getMultiCount() > 0) {
           sel = -1;
+          selItem = -1;
           if (!pEl) activePath = '';
-          M.querySelectorAll('[data-b]').forEach(x => x.classList.remove('on'));
+          M.querySelectorAll('[data-b]').forEach(x => x.classList.remove('on', 'on-item'));
           props();
         }
       }
@@ -3525,8 +4238,20 @@
       if (t?.dataset?.p) {
         lastFocus = t;
         activePath = t.dataset.p;
+        if (t.dataset.p.startsWith('h.')) {
+          activeHeaderPath = t.dataset.p;
+          const colIdx = +t.dataset.p.split('.')[1];
+          if (!isNaN(colIdx) && colIdx < S.h.length) {
+            hdSel = colIdx;
+            if ($('#hdSel')) $('#hdSel').value = hdSel;
+          }
+          window.__syncHeaderFontUI?.();
+        }
+        M.querySelectorAll('[data-p].p-active').forEach(x => x.classList.remove('p-active'));
+        t.classList.add('p-active');
         t.innerHTML = fmtText(get(t.dataset.p) ?? '');
         updateAlignUI();
+        window.__syncTextBoxUI?.();
       }
     });
 
@@ -3561,14 +4286,72 @@
 
     // تغییر عرض ستون سربرگ، ارتفاع فضای پاسخ و جابه‌جایی تصویر
     M.onpointerdown = e => {
+      const hitPg = e.target.closest('.page');
+      if (hitPg) {
+        const pr = hitPg.getBoundingClientRect();
+        const z0 = window.__effZoom || 1;
+        lastClickPos = {
+          page: +hitPg.dataset.n || 0,
+          x: (e.clientX - pr.left) / z0,
+          y: (e.clientY - pr.top) / z0
+        };
+      }
       const colR = e.target.closest('.col-resizer');
+      const tblColR = e.target.closest('.tbl-col-resizer');
       const rs = e.target.closest('.rs');
+      const itemRs = e.target.closest('.item-rs');
       const im = e.target.closest('.im');
-      if (e.target.closest('.im > u, .im > .tb, .im > .fh, .im [data-p]') || (!colR && !rs && !im)) return;
+      if (e.target.closest('.im > u, .im > .tb, .im > .fh, .im [data-p]') || (!colR && !tblColR && !rs && !itemRs && !im)) return;
 
       e.preventDefault();
       document.body.style.userSelect = 'none';
       const startX = e.clientX, startY = e.clientY;
+
+      if (tblColR) {
+        const bIdx = +tblColR.dataset.tb;
+        const cIdx = +tblColR.dataset.tcol;
+        const blk = S.blocks[bIdx];
+        const tbl = tblColR.closest('table');
+        if (!blk || !tbl || !blk.items) { document.body.style.userSelect = ''; return; }
+        const headerRow = tblColR.closest('tr');
+        const cells = [...headerRow.children];
+        const totalW = tbl.getBoundingClientRect().width || 1;
+        const isLtr = tbl.closest('.page')?.dir === 'ltr';
+        if (!Array.isArray(blk.tCols) || blk.tCols.length !== blk.items.length) {
+          blk.tCols = cells.map(td => +((td.getBoundingClientRect().width / totalW) * 100).toFixed(2));
+        }
+        let cg = tbl.querySelector('colgroup');
+        if (!cg) {
+          cg = document.createElement('colgroup');
+          blk.tCols.forEach(w => { const c = document.createElement('col'); c.style.width = w + '%'; cg.append(c); });
+          tbl.prepend(cg);
+        }
+        tbl.classList.add('fixed-cols');
+        const colsEls = [...cg.children];
+        const orig = [...blk.tCols];
+        tblColR.classList.add('dragging');
+        const onMove = v => {
+          const dPct = ((isLtr ? (v.clientX - startX) : -(v.clientX - startX)) / totalW) * 100;
+          const sumPair = orig[cIdx] + orig[cIdx + 1];
+          const nextA = Math.max(8, Math.min(sumPair - 8, orig[cIdx] + dPct));
+          blk.tCols[cIdx] = +nextA.toFixed(2);
+          blk.tCols[cIdx + 1] = +(sumPair - nextA).toFixed(2);
+          if (colsEls[cIdx]) colsEls[cIdx].style.width = blk.tCols[cIdx] + '%';
+          if (colsEls[cIdx + 1]) colsEls[cIdx + 1].style.width = blk.tCols[cIdx + 1] + '%';
+        };
+        const onUp = () => {
+          tblColR.classList.remove('dragging');
+          document.body.style.userSelect = '';
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+          done();
+        };
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
+        return;
+      }
 
       if (colR) {
         const idx = +colR.dataset.col;
@@ -3598,33 +4381,83 @@
         return;
       }
 
+      if (itemRs) {
+        const fr = itemRs.closest('.fr-b');
+        const itObj = get(itemRs.dataset.ih);
+        if (!fr || !itObj) { document.body.style.userSelect = ''; return; }
+        const z = window.__effZoom || 1;
+        const origH = itObj.minH || fr.offsetHeight;
+        const onMove = v => {
+          const dy = (v.clientY - startY) / z;
+          const nextH = Math.max(24, Math.min(700, Math.round(origH + dy)));
+          itObj.minH = nextH;
+          fr.style.minHeight = nextH + 'px';
+        };
+        const onUp = () => {
+          document.body.style.userSelect = '';
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+          done();
+        };
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
+        return;
+      }
+
       const g = im ? S.imgs[+im.dataset.i] : null;
       const orig = g ? { ...g } : (+get(rs.dataset.h) || 28);
       const isResizeImg = im && e.target.matches('.im > b');
-      const z = im ? (window.__effZoom || 1) : 1;
+      const z = (im || rs) ? (window.__effZoom || 1) : 1;
+      const imRect0 = im ? im.getBoundingClientRect() : null;
+      const grabX = imRect0 ? (e.clientX - imRect0.left) / z : 0;
+      const grabY = imRect0 ? (e.clientY - imRect0.top) / z : 0;
 
       const onMove = v => {
         const dx = (v.clientX - startX) / z;
         const dy = (v.clientY - startY) / z;
         if (rs) {
-          const h = Math.max(12, Math.min(700, orig + dy));
+          const h = Math.max(12, Math.min(700, Math.round(orig + dy)));
           set(rs.dataset.h, h);
           const sp = rs.previousElementSibling;
-          if (sp) sp.style.height = h + 'px';
+          if (sp) { sp.style.height = h + 'px'; sp.style.minHeight = h + 'px'; }
         } else if (g) {
           if (isResizeImg) {
             g.w = Math.max(30, orig.w - dx);
             g.x = orig.x + orig.w - g.w;
+            const pr = im.parentElement;
+            g.x = Math.max(0, Math.min(g.x, pr.clientWidth - g.w));
+            im.style.left = g.x + 'px';
+            im.style.width = g.w + 'px';
           } else {
-            g.x = orig.x + dx;
-            g.y = orig.y + dy;
+            const mRect = M.getBoundingClientRect();
+            if (v.clientY < mRect.top + 48) M.scrollTop -= 20;
+            if (v.clientY > mRect.bottom - 48) M.scrollTop += 20;
+            const pages = [...M.querySelectorAll('.page')];
+            let targetPg = pages.find(p => {
+              const r = p.getBoundingClientRect();
+              return v.clientY >= r.top && v.clientY <= r.bottom;
+            });
+            if (!targetPg && pages.length) {
+              targetPg = pages.reduce((best, p) => {
+                const r = p.getBoundingClientRect();
+                const br = best.getBoundingClientRect();
+                return Math.abs(v.clientY - (r.top + r.bottom) / 2) < Math.abs(v.clientY - (br.top + br.bottom) / 2) ? p : best;
+              });
+            }
+            if (targetPg) {
+              if (im.parentElement !== targetPg) targetPg.append(im);
+              g.page = +targetPg.dataset.n || 0;
+              const pr = targetPg.getBoundingClientRect();
+              const rawX = (v.clientX - pr.left) / z - grabX;
+              const rawY = (v.clientY - pr.top) / z - grabY;
+              g.x = Math.max(0, Math.min(rawX, targetPg.clientWidth - g.w));
+              g.y = Math.max(0, Math.min(rawY, targetPg.clientHeight - 30));
+              im.style.left = g.x + 'px';
+              im.style.top = g.y + 'px';
+            }
           }
-          const pr = im.parentElement;
-          g.x = Math.max(0, Math.min(g.x, pr.clientWidth - g.w));
-          g.y = Math.max(0, Math.min(g.y, pr.clientHeight - 30));
-          im.style.left = g.x + 'px';
-          im.style.top = g.y + 'px';
-          im.style.width = g.w + 'px';
         }
       };
 
@@ -3659,7 +4492,10 @@
             x.fillRect(0, 0, c.width, c.height);
             src = c.toDataURL('image/jpeg', 0.85);
           }
-          if (kind === 'free') S.imgs.push({ src, w: 150, page: 0, x: 40, y: 200, ...pos });
+          if (kind === 'free') {
+            const anchor = pos || getLastAnchorPos(150);
+            S.imgs.push({ src, w: 150, ...anchor });
+          }
           else S[kind] = src;
           done();
         };
@@ -3801,13 +4637,36 @@
       const ed = document.activeElement;
       const typing = ed && (ed.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(ed.tagName));
       if (document.querySelector('dialog[open]')) return;
-      if (e.key === 'Escape' && typing) { ed.blur(); return; }
+      if (e.key === 'Escape') {
+        if (typing) { ed.blur(); return; }
+        if (getMultiCount() > 0) { clearMultiSel(true); return; }
+      }
+      if (e.key === 'Delete' && !typing && multiSel.size > 0) {
+        e.preventDefault();
+        deleteMultiSelected();
+        return;
+      }
       if (e.key === 'Delete' && !typing && sel >= 0 && S.blocks[sel]) {
         e.preventDefault();
-        S.blocks.splice(sel, 1);
-        sel = -1;
-        done();
-        notify('بخش حذف شد.');
+        const blk = S.blocks[sel];
+        if (blk.items && blk.items.length > 1 && blk.t !== 'table' && selItem >= 0 && blk.items[selItem]) {
+          blk.items.splice(selItem, 1);
+          if (blk.t === 'match' && Array.isArray(blk.leftItems) && blk.leftItems.length > 1 && selItem < blk.leftItems.length) {
+            blk.leftItems.splice(selItem, 1);
+          }
+          blk.items.forEach((x, j) => { x.num = fa(j + 1) + '.'; });
+          renumMatch(blk);
+          selItem = Math.min(selItem, blk.items.length - 1);
+          done();
+          notify('یک سؤال از گروه حذف شد.');
+        } else {
+          S.blocks.splice(sel, 1);
+          sel = -1;
+          selItem = -1;
+          relabel();
+          done();
+          notify('بخش حذف شد.');
+        }
       }
     });
 
@@ -3822,7 +4681,7 @@
       done();
       notify('برگه به حالت اولیه برگشت.');
     };
-    $('#hdSel').onchange = e => { hdSel = +e.target.value; };
+    $('#hdSel').onchange = e => { hdSel = +e.target.value; window.__syncHeaderFontUI?.(); };
     $('#lh').onchange = e => { S.lh = Math.max(1, Math.min(3, +e.target.value || 1.75)); done(); };
     $('#margin').onchange = e => { S.margin = Math.max(2, Math.min(25, +e.target.value || 10)); done(); };
     $('#corners').onchange = e => { S.corners = e.target.value; done(); };
@@ -3833,21 +4692,81 @@
     $('#useFeedback').onchange = e => { S.feedbackBox.enabled = e.target.checked; done(); };
 
     $('#props').addEventListener('mousedown', e => {
-      if (e.target.closest('[data-pa], [data-pd]')) e.preventDefault();
+      if (e.target.closest('[data-pa], [data-pd], [data-tbt], [data-tb-reset], [data-mst], [data-msa], [data-msd], [data-ms-copy], [data-ms-del], [data-ms-clear]')) e.preventDefault();
     });
     $('#props').addEventListener('click', e => {
+      const msClear = e.target.closest('[data-ms-clear]');
+      const msCopy = e.target.closest('[data-ms-copy]');
+      const msDel = e.target.closest('[data-ms-del]');
+      const mst = e.target.closest('[data-mst]');
+      const msa = e.target.closest('[data-msa]');
+      const msd = e.target.closest('[data-msd]');
+      if (msClear) return clearMultiSel(true);
+      if (msCopy) return copyMultiSelected();
+      if (msDel) return deleteMultiSelected();
+      if (mst) return applyMultiStyle(mst.dataset.mst, true, true);
+      if (msa) return applyMultiStyle('align', msa.dataset.msa, true);
+      if (msd) return applyMultiStyle('dir', msd.dataset.msd, true);
+
       const pa = e.target.closest('[data-pa]');
       const pd = e.target.closest('[data-pd]');
+      const tbt = e.target.closest('[data-tbt]');
+      const tbReset = e.target.closest('[data-tb-reset]');
       if (pa) applyTextBoxStyle('align', pa.dataset.pa);
       else if (pd) applyTextBoxStyle('dir', pd.dataset.pd);
+      else if (tbt) setTextBoxProp(tbt.dataset.tbt, true, true);
+      else if (tbReset) resetActiveTextBoxStyle();
     });
 
     $('#props').onchange = e => {
+      const msk = e.target?.dataset?.msk;
+      if (msk) {
+        const v = e.target.value;
+        if (msk === 'font') applyMultiStyle('font', v.replace(/["\\;<>]/g, '').trim());
+        else if (msk === 'fs') applyMultiStyle('fs', v.trim() ? Math.max(8, Math.min(36, +v || S.size)) : '');
+        else if (msk === 'lh') applyMultiStyle('lh', v.trim() ? Math.max(1, Math.min(3, +v || S.lh)) : '');
+        else if (msk === 'height') applyMultiStyle('height', v.trim() ? Math.max(12, Math.min(700, +v || 40)) : '');
+        else if (msk === 'color') applyMultiStyle('color', /^#[0-9a-fA-F]{3,8}$/.test(v) ? v : '');
+        return;
+      }
+      const tbk = e.target?.dataset?.tbk;
+      if (tbk) {
+        const v = e.target.value;
+        if (tbk === 'font') setTextBoxProp('font', v.replace(/["\\;<>]/g, '').trim());
+        else if (tbk === 'fs') setTextBoxProp('fs', v.trim() ? Math.max(8, Math.min(36, +v || S.size)) : '');
+        else if (tbk === 'lh') setTextBoxProp('lh', v.trim() ? Math.max(1, Math.min(3, +v || S.lh)) : '');
+        else if (tbk === 'color') setTextBoxProp('color', /^#[0-9a-fA-F]{3,8}$/.test(v) ? v : '');
+        return;
+      }
+      if (e.target?.dataset?.selItem) {
+        selItem = +e.target.value;
+        render();
+        return;
+      }
+      if (e.target?.dataset?.selTcol) {
+        selTblCol = +e.target.value || 0;
+        return;
+      }
+      const ik = e.target?.dataset?.ik;
+      if (ik && S.blocks[sel]?.items?.[selItem]) {
+        const it = S.blocks[sel].items[selItem];
+        const v = e.target.value;
+        if (ik === 'h') it.h = Math.max(12, Math.min(700, +v || 92));
+        else if (ik === 'minH') it.minH = v.trim() ? Math.max(20, Math.min(700, +v || 40)) : undefined;
+        else if (ik === 'fs') it.fs = v.trim() ? Math.max(8, Math.min(28, +v || S.size)) : undefined;
+        else if (ik === 'lh') it.lh = v.trim() ? Math.max(1, Math.min(3, +v || S.lh)) : undefined;
+        else if (ik === 'font') it.font = v.replace(/["\\;<>]/g, '').trim() || undefined;
+        else if (ik === 'cols') it.cols = v === '' ? undefined : (v === 'auto' ? 'auto' : +v);
+        else if (ik === 'style') it.style = v || undefined;
+        done();
+        return;
+      }
       const k = e.target?.dataset?.k;
       if (!k || !S.blocks[sel]) return;
       const b = S.blocks[sel];
       const v = e.target.value;
-      if (k === 'ls') b.ls = Math.max(4, Math.min(20, +v || 8));
+      if (k === 'tblHeadRow') b.tblHeadRow = !!e.target.checked;
+      else if (k === 'ls') b.ls = Math.max(4, Math.min(20, +v || 8));
       else if (k === 'lineWidth') b.lineWidth = Math.max(0.5, Math.min(12, +v || 1.5));
       else if (k === 'lineGap') b.lineGap = Math.max(0, Math.min(40, isNaN(+v) ? 6 : +v));
       else if (k === 'lineStyle') { b.lineStyle = v; if (v === 'double' && (+b.lineWidth || 1.5) < 3) b.lineWidth = 3; }
@@ -3866,8 +4785,8 @@
       if (!btn) return;
       const d = btn.dataset.do;
 
-      if (d === 'hcAdd') { S.h.push([{ box: false, f: [F('عنوان:')] }]); hdSel = S.h.length - 1; S.hCols = eqCols(S.h.length); return done(); }
-      if (d === 'hcDel') { if (S.h.length > 1) { S.h.splice(hdSel, 1); hdSel = Math.min(hdSel, S.h.length - 1); S.hCols = eqCols(S.h.length); } return done(); }
+      if (d === 'hcAdd') { S.h.push([{ box: false, f: [F('عنوان:')] }]); S.hColStyle = S.hColStyle || []; S.hColStyle.push({ font: '', fs: undefined }); hdSel = S.h.length - 1; S.hCols = eqCols(S.h.length); return done(); }
+      if (d === 'hcDel') { if (S.h.length > 1) { S.h.splice(hdSel, 1); if (Array.isArray(S.hColStyle)) S.hColStyle.splice(hdSel, 1); hdSel = Math.min(hdSel, S.h.length - 1); S.hCols = eqCols(S.h.length); } return done(); }
       if (d === 'hlAdd') { const col = S.h[hdSel]; if (col) col.push({ box: false, line: true, f: [] }); return done(); }
       if (d === 'hfAdd') {
         const col = S.h[hdSel];
@@ -3883,12 +4802,29 @@
 
       if (d === 'addRow' && b.t === 'table') b.trows.push(b.items.map(() => ''));
       if (d === 'popRow' && b.t === 'table' && b.trows.length > 1) b.trows.pop();
+      if (d === 'tblAutoCols' && b.t === 'table') {
+        delete b.tCols;
+        notify('عرض ستون‌های جدول در حالت خودکار قرار گرفت.');
+      }
+      if ((d === 'tblColRight' || d === 'tblColLeft') && b.t === 'table' && b.items.length > 1) {
+        const c = Math.max(0, Math.min(selTblCol, b.items.length - 1));
+        const next = d === 'tblColRight' ? c - 1 : c + 1;
+        if (next >= 0 && next < b.items.length) {
+          [b.items[c], b.items[next]] = [b.items[next], b.items[c]];
+          b.trows.forEach(row => { [row[c], row[next]] = [row[next], row[c]]; });
+          if (Array.isArray(b.tCols) && b.tCols.length === b.items.length) {
+            [b.tCols[c], b.tCols[next]] = [b.tCols[next], b.tCols[c]];
+          }
+          selTblCol = next;
+        }
+      }
       if (d === 'add') {
         const newIt = { ...item(b.t), p: 1, num: fa(b.items.length + 1) + '.', sep: false };
         if (b.t === 'match') newIt.mNumR = fa(b.items.length + 1);
         b.items.push(newIt);
+        selItem = b.items.length - 1;
       }
-      if (d === 'pop' && b.items.length > 1) b.items.pop();
+      if (d === 'pop' && b.items.length > 1) { b.items.pop(); selItem = Math.min(selItem, b.items.length - 1); }
       if (d === 'addL' && b.t === 'match') b.leftItems.push({ a: 'پاسخ مرتبط', mNumL: fa(b.items.length + b.leftItems.length + 1) });
       if (d === 'popL' && b.t === 'match' && b.leftItems.length > 1) b.leftItems.pop();
       if (d === 'mix' && b.t === 'match') b.leftItems = b.leftItems.map(x => [Math.random(), x]).sort((a, c) => a[0] - c[0]).map(x => x[1]);
@@ -3904,10 +4840,43 @@
         if (b.t === 'match') b.leftItems.forEach((x, j) => { x.mNumL = fa(b.items.length + j + 1); });
         notify('برچسب‌ها و شماره‌های این بخش بازنشانی شد.');
       }
+      if (d === 'itemUp' && b.items && selItem > 0) {
+        b.items.splice(selItem - 1, 0, ...b.items.splice(selItem, 1));
+        selItem--;
+        b.items.forEach((x, j) => { x.num = fa(j + 1) + '.'; });
+      }
+      if (d === 'itemDown' && b.items && selItem >= 0 && selItem < b.items.length - 1) {
+        b.items.splice(selItem + 1, 0, ...b.items.splice(selItem, 1));
+        selItem++;
+        b.items.forEach((x, j) => { x.num = fa(j + 1) + '.'; });
+      }
+      if (d === 'itemDup' && b.items && b.items[selItem]) {
+        const clone = JSON.parse(JSON.stringify(b.items[selItem]));
+        b.items.splice(selItem + 1, 0, clone);
+        selItem++;
+        b.items.forEach((x, j) => { x.num = fa(j + 1) + '.'; });
+      }
+      if (d === 'itemDel' && b.items && b.items.length > 1 && b.items[selItem]) {
+        b.items.splice(selItem, 1);
+        if (b.t === 'match' && Array.isArray(b.leftItems) && b.leftItems.length > 1 && selItem < b.leftItems.length) {
+          b.leftItems.splice(selItem, 1);
+        }
+        selItem = Math.min(selItem, b.items.length - 1);
+        b.items.forEach((x, j) => { x.num = fa(j + 1) + '.'; });
+        notify('یک سؤال از گروه حذف شد.');
+      }
+      if (d === 'itemSplit' && b.items && b.items.length > 1 && b.items[selItem]) {
+        const newIdx = detachItemFromGroup(sel, selItem, sel + 1);
+        if (newIdx >= 0) {
+          sel = newIdx;
+          selItem = 0;
+          notify('سؤال از گروه خارج و به بخش جداگانه تبدیل شد.');
+        }
+      }
       if (d === 'up' && sel > 0) { B.splice(sel - 1, 0, ...B.splice(sel, 1)); sel--; }
       if (d === 'down' && sel < B.length - 1) { B.splice(sel + 1, 0, ...B.splice(sel, 1)); sel++; }
       if (d === 'dup') { B.splice(sel + 1, 0, JSON.parse(JSON.stringify(b))); sel++; }
-      if (d === 'del') { B.splice(sel, 1); sel = -1; }
+      if (d === 'del') { B.splice(sel, 1); sel = -1; selItem = -1; }
       renumMatch(b);
       if (['up', 'down', 'dup', 'del'].includes(d)) relabel();
       done();
@@ -3972,15 +4941,23 @@
 
     const triggerPrint = () => guardScore(() => window.desktop ? window.desktop.output() : window.print());
 
+    const getJsonFilename = fallback => {
+      let name = ($('#jsonFileName')?.value || '').trim().replace(/[\\/:*?"<>|]/g, '-');
+      if (!name) name = fallback;
+      if (!/\.json$/i.test(name)) name += '.json';
+      return name;
+    };
+
     const saveProject = () => {
+      const fileName = getJsonFilename('azmoon-project');
       const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'azmoon-project.json';
+      a.download = fileName;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 60000);
       isDirty = false;
-      notify('فایل پروژه ذخیره شد.');
+      notify(`فایل «${fileName}» ذخیره شد.`);
     };
 
     // افزودن صفحه جدید و شروع امتحان جدید از نوار بالا
@@ -4011,33 +4988,6 @@
       saveProject();
       setTimeout(startFreshExam, 150);
     };
-
-    // خروجی Word (.doc)
-    const exportWord = () => guardScore(() => {
-      const clone = $('#main').cloneNode(true);
-      clone.querySelectorAll('.rs, .line-btn, .pg-del-btn, .col-resizer, .drag, .fh, .im > u, .im > b, .im > .tb').forEach(x => x.remove());
-      clone.querySelectorAll('[contenteditable]').forEach(x => x.removeAttribute('contenteditable'));
-      const docHtml = `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>
-        body{font-family:"${S.font}",Tahoma,sans-serif;font-size:${S.size}px;direction:rtl;color:#000;}
-        .page{width:210mm;margin:0 auto 12mm;padding:8mm;page-break-after:always;}
-        .page-frame{border:2px solid #000;padding:6mm;}
-        .hd{width:100%;border:1.5px solid #000;margin-bottom:8px;padding:4px;}
-        .fr-b{border:1.5px solid #000;margin-top:6px;padding:4px;}
-        .tt{background:#ededed;font-weight:bold;padding:3px 6px;border-bottom:1px solid #000;}
-        table{width:100%;border-collapse:collapse;}
-        td{border:1px solid #000;padding:4px;text-align:center;}
-        .frc{display:inline-table;vertical-align:middle;text-align:center;}
-        .frc>span{display:table-row;}
-        .frc>span+span{border-top:1px solid #000;}
-      </style></head><body>${clone.innerHTML}</body></html>`;
-      const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'azmoon-exam.doc';
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-      notify('فایل ورد (Word) آماده و دانلود شد.');
-    });
 
     // باز کردن فایل پروژه
     $('#open').onchange = async e => {
@@ -4085,6 +5035,9 @@
     const extractTemplate = () => ({
       font: S.font, size: S.size, border: S.border, useScore: S.useScore,
       data: S.data, logo: S.logo, hCols: JSON.parse(JSON.stringify(S.hCols)),
+      hFont: S.hFont || '', hSize: S.hSize,
+      hColStyle: JSON.parse(JSON.stringify(S.hColStyle || [])),
+      hPStyle: Object.fromEntries(Object.entries(S.pStyle || {}).filter(([k]) => k.startsWith('h.'))),
       h: JSON.parse(JSON.stringify(S.h)), footerPrefix: S.footerPrefix, footerOf: S.footerOf,
       feedbackBox: JSON.parse(JSON.stringify(S.feedbackBox)), margin: S.margin,
       corners: S.corners, showLabels: S.showLabels, align: S.align || '', dir: S.dir || 'rtl'
@@ -4098,6 +5051,14 @@
       if (tpl.data !== undefined) S.data = tpl.data;
       if (tpl.logo !== undefined) S.logo = tpl.logo;
       if (Array.isArray(tpl.hCols)) S.hCols = JSON.parse(JSON.stringify(tpl.hCols));
+      if (tpl.hFont !== undefined) S.hFont = tpl.hFont;
+      if (tpl.hSize !== undefined) S.hSize = tpl.hSize;
+      if (Array.isArray(tpl.hColStyle)) S.hColStyle = JSON.parse(JSON.stringify(tpl.hColStyle));
+      if (tpl.hPStyle && typeof tpl.hPStyle === 'object') {
+        S.pStyle = S.pStyle || {};
+        Object.keys(S.pStyle).forEach(k => { if (k.startsWith('h.')) delete S.pStyle[k]; });
+        Object.assign(S.pStyle, JSON.parse(JSON.stringify(tpl.hPStyle)));
+      }
       if (Array.isArray(tpl.h)) S.h = JSON.parse(JSON.stringify(tpl.h));
       if (tpl.footerPrefix !== undefined) S.footerPrefix = tpl.footerPrefix;
       if (tpl.footerOf !== undefined) S.footerOf = tpl.footerOf;
@@ -4155,13 +5116,14 @@
     };
 
     $('#expTpl').onclick = () => {
+      const fileName = getJsonFilename('azmoon-sheet');
       const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'azmoon-sheet.json';
+      a.download = fileName;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-      notify('فایل قالب دانلود شد.');
+      notify(`فایل «${fileName}» دانلود شد.`);
     };
 
     $('#impTplBtn').onclick = () => $('#impTpl').click();
@@ -4338,6 +5300,57 @@
         btn.onclick = () => applyTextBoxStyle('dir', btn.dataset.qd);
       });
 
+      const tbQuickBox = el(`<div class="item-props-card" style="margin-top:6px">
+        <div class="item-props-head"><span id="tbQuickLabel">تکست‌باکس (روی هر متنی کلیک کنید)</span><button type="button" id="tbQuickReset" style="padding:2px 6px;min-height:22px;font-size:10.5px">بازنشانی</button></div>
+        <label>قلم این تکست‌باکس<input id="tbQuickFont" list="fl" placeholder="ارث از بخش / برگه"></label>
+        <div class="btn-row">
+          <label>اندازه قلم<input type="number" id="tbQuickSize" min="8" max="36" placeholder="پیش‌فرض"></label>
+          <label>فاصله خطوط<input type="number" id="tbQuickLh" min="1" max="3" step="0.05" placeholder="پیش‌فرض"></label>
+        </div>
+        <div class="icon-bar cols-4">
+          <button type="button" id="tbQuickBold" title="پررنگ کل تکست‌باکس"><b>B</b></button>
+          <button type="button" id="tbQuickItalic" title="ایتالیک کل تکست‌باکس"><i>I</i></button>
+          <button type="button" id="tbQuickUnder" title="زیرخط کل تکست‌باکس"><u>U</u></button>
+          <label style="margin:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;cursor:pointer;min-height:34px" title="رنگ کل تکست‌باکس">
+            <input type="color" id="tbQuickColor" value="#000000" style="width:22px;height:22px;padding:0;border:0;background:transparent;cursor:pointer">
+          </label>
+        </div>
+      </div>`);
+
+      const tbQLbl = tbQuickBox.querySelector('#tbQuickLabel');
+      const tbQFont = tbQuickBox.querySelector('#tbQuickFont');
+      const tbQSize = tbQuickBox.querySelector('#tbQuickSize');
+      const tbQLh = tbQuickBox.querySelector('#tbQuickLh');
+      const tbQBold = tbQuickBox.querySelector('#tbQuickBold');
+      const tbQItalic = tbQuickBox.querySelector('#tbQuickItalic');
+      const tbQUnder = tbQuickBox.querySelector('#tbQuickUnder');
+      const tbQColor = tbQuickBox.querySelector('#tbQuickColor');
+
+      const syncTextBoxUI = () => {
+        const tp = activePath || lastFocus?.dataset?.p || '';
+        const has = !!(tp && get(tp) !== undefined);
+        const st = has ? (S.pStyle?.[tp] || {}) : {};
+        tbQLbl.textContent = has ? `تکست‌باکس: «${getActiveTextBoxLabel()}»` : 'تکست‌باکس (روی هر متنی کلیک کنید)';
+        tbQFont.value = st.font || '';
+        tbQSize.value = st.fs ?? '';
+        tbQLh.value = st.lh ?? '';
+        tbQBold.classList.toggle('active-toggle', !!st.bold);
+        tbQItalic.classList.toggle('active-toggle', !!st.italic);
+        tbQUnder.classList.toggle('active-toggle', !!st.underline);
+        tbQColor.value = st.color || '#000000';
+      };
+      window.__syncTextBoxUI = syncTextBoxUI;
+
+      tbQFont.onchange = () => setTextBoxProp('font', tbQFont.value.replace(/["\\;<>]/g, '').trim());
+      tbQSize.onchange = () => setTextBoxProp('fs', tbQSize.value.trim() ? Math.max(8, Math.min(36, +tbQSize.value || S.size)) : '');
+      tbQLh.onchange = () => setTextBoxProp('lh', tbQLh.value.trim() ? Math.max(1, Math.min(3, +tbQLh.value || S.lh)) : '');
+      tbQColor.onchange = () => setTextBoxProp('color', /^#[0-9a-fA-F]{3,8}$/.test(tbQColor.value) ? tbQColor.value : '');
+      [tbQBold, tbQItalic, tbQUnder, tbQuickBox.querySelector('#tbQuickReset')].forEach(b => b.onmousedown = e => e.preventDefault());
+      tbQBold.onclick = () => setTextBoxProp('bold', true, true);
+      tbQItalic.onclick = () => setTextBoxProp('italic', true, true);
+      tbQUnder.onclick = () => setTextBoxProp('underline', true, true);
+      tbQuickBox.querySelector('#tbQuickReset').onclick = resetActiveTextBoxStyle;
+
       const globalAlignBox = el(`<div style="display:flex;flex-direction:column;gap:6px">
         <div class="icon-bar cols-5" id="globalAlignBar">
           <button type="button" data-ga="right" title="راست‌چین کل برگه" aria-label="راست‌چین کل برگه">
@@ -4428,10 +5441,9 @@
 
       // ابزارهای درج متن شناور و کادر
       const addFloat = box => {
-        const pages = [...M.querySelectorAll('.page')];
-        const mid = M.getBoundingClientRect().top + M.clientHeight / 2;
-        const page = Math.max(0, pages.findIndex(p => p.getBoundingClientRect().bottom > mid));
-        S.imgs.push({ txt: 'متن شناور', box, page, x: 60, y: 260, w: 200 });
+        const anchor = getLastAnchorPos(200);
+        S.imgs.push({ txt: 'متن شناور', box, ...anchor, w: 200 });
+        fsel = S.imgs.length - 1;
         done();
       };
       const flBtn = el('<button type="button" class="w">متن شناور</button>');
@@ -4518,7 +5530,7 @@
       const addPageMobBtn = el('<button type="button" id="addPageMob" class="w mobile-only-act">+ صفحه جدید</button>');
       const keyMobBtn = el('<button type="button" id="keyMob" class="w mobile-only-act">پاسخنامه</button>');
       const newExamBtn = el('<button type="button" id="newExamBtn" class="w pri" title="شروع یک امتحان جدید">امتحان جدید</button>');
-      const wordBtn = el('<button type="button" id="wordExp" class="w">خروجی فایل ورد (Word)</button>');
+      const jsonNameRow = el('<label class="tpl-inline-label"><span>نام فایل:</span><input id="jsonFileName" placeholder="azmoon-project"></label>');
       const saveBtn = el('<button type="button" id="save" class="w">ذخیره فایل پروژه (.json)</button>');
       pdfMobBtn.onclick = triggerPrint;
       addPageMobBtn.onclick = addNewPage;
@@ -4527,14 +5539,110 @@
         if (isDirty) $('#newExamDlg').showModal();
         else startFreshExam();
       };
-      wordBtn.onclick = exportWord;
       saveBtn.onclick = saveProject;
-      exportWrap.append(pdfMobBtn, addPageMobBtn, keyMobBtn, newExamBtn, wordBtn, saveBtn);
+      exportWrap.append(pdfMobBtn, addPageMobBtn, keyMobBtn, newExamBtn, jsonNameRow, saveBtn);
 
       // جمع‌آوری عناصر چیدمان برگه
       const fontWrap = [$('#fname').closest('label'), $('#local'), $('#ffile').closest('label'), $('#fsize').closest('label'), $('#lh').closest('label')];
       const marginWrap = [$('#margin').closest('label'), $('#corners').closest('label'), borderPopBtn];
       const headerNodes = kids(acc('سربرگ برگه'));
+
+      // کنترل‌های تغییر قلم کلی و جزئی سربرگ (کل سربرگ، ستون انتخابی، فیلد انتخاب‌شده)
+      const headerFontBox = el(`<div style="display:flex;flex-direction:column;gap:7px">
+        <label>قلم کل سربرگ (خالی = قلم برگه)<input id="hdFont" list="fl" placeholder="پیش‌فرض برگه"></label>
+        <label>اندازه قلم کل سربرگ (پیکسل)<input type="number" id="hdSize" min="8" max="28" placeholder="پیش‌فرض برگه"></label>
+        <label>قلم ستون انتخابی<input id="hdColFont" list="fl" placeholder="ارث از سربرگ"></label>
+        <label>اندازه قلم ستون انتخابی (پیکسل)<input type="number" id="hdColSize" min="8" max="28" placeholder="ارث از سربرگ"></label>
+        <div class="item-props-card" style="margin:2px 0 0">
+          <div class="item-props-head"><span id="hdFieldLabel">قلم جزئی (فیلد انتخاب‌شده)</span></div>
+          <label>قلم این فیلد<input id="hdFieldFont" list="fl" placeholder="روی متن سربرگ کلیک کنید"></label>
+          <label>اندازه قلم این فیلد (پیکسل)<input type="number" id="hdFieldSize" min="8" max="28" placeholder="ارث از ستون"></label>
+        </div>
+        <button type="button" class="w" id="resetHdFonts">بازنشانی قلم‌های سربرگ</button>
+      </div>`);
+
+      const hdFontInp = headerFontBox.querySelector('#hdFont');
+      const hdSizeInp = headerFontBox.querySelector('#hdSize');
+      const hdColFontInp = headerFontBox.querySelector('#hdColFont');
+      const hdColSizeInp = headerFontBox.querySelector('#hdColSize');
+      const hdFieldLbl = headerFontBox.querySelector('#hdFieldLabel');
+      const hdFieldFontInp = headerFontBox.querySelector('#hdFieldFont');
+      const hdFieldSizeInp = headerFontBox.querySelector('#hdFieldSize');
+
+      const syncHeaderFontUI = () => {
+        hdFontInp.value = S.hFont || '';
+        hdFontInp.placeholder = S.font || 'B Nazanin';
+        hdSizeInp.value = S.hSize ?? '';
+        hdSizeInp.placeholder = S.size || 14;
+        const cs = S.hColStyle?.[hdSel] || {};
+        hdColFontInp.value = cs.font || '';
+        hdColFontInp.placeholder = S.hFont || S.font || 'B Nazanin';
+        hdColSizeInp.value = cs.fs ?? '';
+        hdColSizeInp.placeholder = S.hSize || S.size || 14;
+
+        const hasField = !!(activeHeaderPath && activeHeaderPath.startsWith('h.') && get(activeHeaderPath) !== undefined);
+        if (hasField) {
+          const rawTxt = String(get(activeHeaderPath) || '').replace(/<[^>]*>/g, '').trim();
+          const shortTxt = rawTxt ? (rawTxt.length > 20 ? rawTxt.slice(0, 20) + '…' : rawTxt) : 'فیلد خالی';
+          hdFieldLbl.textContent = `فیلد انتخابی: «${shortTxt}»`;
+          const pst = S.pStyle?.[activeHeaderPath] || {};
+          hdFieldFontInp.value = pst.font || '';
+          hdFieldFontInp.placeholder = cs.font || S.hFont || S.font || 'B Nazanin';
+          hdFieldSizeInp.value = pst.fs ?? '';
+          hdFieldSizeInp.placeholder = cs.fs || S.hSize || S.size || 14;
+        } else {
+          hdFieldLbl.textContent = 'قلم جزئی (روی متن سربرگ کلیک کنید)';
+          hdFieldFontInp.value = '';
+          hdFieldSizeInp.value = '';
+        }
+      };
+      window.__syncHeaderFontUI = syncHeaderFontUI;
+
+      hdFontInp.onchange = () => { S.hFont = hdFontInp.value.replace(/["\\;<>]/g, '').trim(); done(); };
+      hdSizeInp.onchange = () => { S.hSize = hdSizeInp.value.trim() ? Math.max(8, Math.min(28, +hdSizeInp.value || S.size)) : undefined; done(); };
+      hdColFontInp.onchange = () => {
+        S.hColStyle = S.hColStyle || [];
+        S.hColStyle[hdSel] = S.hColStyle[hdSel] || { font: '', fs: undefined };
+        S.hColStyle[hdSel].font = hdColFontInp.value.replace(/["\\;<>]/g, '').trim();
+        done();
+      };
+      hdColSizeInp.onchange = () => {
+        S.hColStyle = S.hColStyle || [];
+        S.hColStyle[hdSel] = S.hColStyle[hdSel] || { font: '', fs: undefined };
+        S.hColStyle[hdSel].fs = hdColSizeInp.value.trim() ? Math.max(8, Math.min(28, +hdColSizeInp.value || S.size)) : undefined;
+        done();
+      };
+      const applyHeaderFieldStyle = (prop, val) => {
+        if (!activeHeaderPath || !activeHeaderPath.startsWith('h.') || get(activeHeaderPath) === undefined) {
+          notify('ابتدا روی یکی از متن‌های داخل سربرگ کلیک کنید.');
+          syncHeaderFontUI();
+          return;
+        }
+        S.pStyle = S.pStyle || {};
+        const cur = S.pStyle[activeHeaderPath] ? { ...S.pStyle[activeHeaderPath] } : {};
+        if (val) cur[prop] = val;
+        else delete cur[prop];
+        if (!cur.align && !cur.dir && !cur.font && !cur.fs) delete S.pStyle[activeHeaderPath];
+        else S.pStyle[activeHeaderPath] = cur;
+        done();
+      };
+      hdFieldFontInp.onchange = () => applyHeaderFieldStyle('font', hdFieldFontInp.value.replace(/["\\;<>]/g, '').trim());
+      hdFieldSizeInp.onchange = () => applyHeaderFieldStyle('fs', hdFieldSizeInp.value.trim() ? Math.max(8, Math.min(28, +hdFieldSizeInp.value || S.size)) : undefined);
+      headerFontBox.querySelector('#resetHdFonts').onclick = () => {
+        S.hFont = '';
+        S.hSize = undefined;
+        S.hColStyle = S.h.map(() => ({ font: '', fs: undefined }));
+        if (S.pStyle) {
+          Object.keys(S.pStyle).forEach(k => {
+            if (!k.startsWith('h.')) return;
+            delete S.pStyle[k].font;
+            delete S.pStyle[k].fs;
+            if (!S.pStyle[k].align && !S.pStyle[k].dir) delete S.pStyle[k];
+          });
+        }
+        done();
+        notify('قلم‌های سربرگ بازنشانی شدند.');
+      };
       const tplNodes = kids(acc('قالب‌های امتحان'));
       const fileNodes = kids(acc('مدیریت پرونده')).concat($('#resetAll'));
 
@@ -4542,7 +5650,7 @@
       const tabDefs = [
         ['خانه', '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>', [
           ['افزودن سؤال و بلوک', [$('#pal')]],
-          ['قالب‌بندی، چینش و جهت', [fmtBar, alignQuickBar]],
+          ['قالب‌بندی، چینش و جهت', [fmtBar, alignQuickBar, tbQuickBox]],
           ['قالب‌های سؤال اختصاصی', [qtplWrap]]
         ]],
         ['درج', '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>', [
@@ -4557,7 +5665,8 @@
           ['گزینه‌های صفحه', [makeToggle('glue', 'چسباندن سؤال‌ها به هم'), makeToggle('fill', 'تکمیل ارتفاع صفحه'), sw('showPageNo'), sw('showLabels')]]
         ]],
         ['سربرگ', '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v6M15 4v6"/>', [
-          ['ستون‌ها و فیلدهای سربرگ', headerNodes]
+          ['ستون‌ها و فیلدهای سربرگ', headerNodes],
+          ['قلم و اندازه سربرگ (کلی و جزئی)', [headerFontBox]]
         ]],
         ['بارم و بازخورد', '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>', [
           ['گزینه‌ها', [sw('useScore'), sw('useFeedback')]],
@@ -4627,7 +5736,18 @@
     // ================= حذف و جابه‌جایی خط افقی سربرگ =================
     M.addEventListener('dblclick', e => {
       const l = e.target.closest('.hr-line');
-      if (l) { S.h[+l.dataset.c].splice(+l.dataset.r, 1); done(); }
+      if (l) { S.h[+l.dataset.c].splice(+l.dataset.r, 1); done(); return; }
+      const tcr = e.target.closest('.tbl-col-resizer');
+      if (tcr) {
+        const blk = S.blocks[+tcr.dataset.tb];
+        if (blk && blk.tCols) { delete blk.tCols; done(); notify('عرض ستون‌های جدول به حالت خودکار برگشت.'); }
+        return;
+      }
+      const ir = e.target.closest('.item-rs');
+      if (ir) {
+        const itObj = get(ir.dataset.ih);
+        if (itObj && itObj.minH) { delete itObj.minH; done(); notify('ارتفاع مورد به حالت خودکار برگشت.'); }
+      }
     });
     M.addEventListener('pointerdown', e => {
       const line = e.target.closest('.hr-line');
@@ -4669,9 +5789,14 @@
       const ghost = document.createElement('div'), mark = document.createElement('div');
       ghost.id = 'dGhost'; mark.id = 'dMark';
       document.body.append(ghost, mark);
-      let from = -1, timer, start, on = false, drop = null, action = 'move', swallow = false;
-      const name = i => T[S.blocks[i]?.t]?.[0] || 'بخش';
-      const srcEls = () => from >= 0 ? [...M.querySelectorAll(`[data-b="${from}"]`)] : [];
+      let from = -1, fromJ = -1, holdP = '', selTimer = null, dragTimer = null, start, on = false, didSelect = false, pendingToggleOff = false, instantMode = false, movedTooMuch = false, drop = null, action = 'move', swallow = false;
+      const name = (i, j = -1) => j >= 0 ? `مورد ${fa(j + 1)} (${T[S.blocks[i]?.t]?.[0] || 'بخش'})` : (T[S.blocks[i]?.t]?.[0] || 'بخش');
+      const srcEls = () => {
+        if (multiSel.size > 0) return getMultiDomEls();
+        return from < 0 ? [] : (fromJ >= 0
+          ? [...M.querySelectorAll(`[data-b="${from}"][data-j="${fromJ}"]`)]
+          : [...M.querySelectorAll(`[data-b="${from}"]`)]);
+      };
       const trashSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
       const copySvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 
@@ -4683,19 +5808,41 @@
       };
 
       const target = (x, y) => {
-        const f = document.elementFromPoint(x, y)?.closest('#main [data-b]');
-        if (!f) return null;
+        const hit = document.elementFromPoint(x, y);
+        const f = hit?.closest('#main [data-b]');
+        if (!f) {
+          if (fromJ >= 0 && hit?.closest('.page')) {
+            const frs = M.querySelectorAll(`[data-b="${from}"]`);
+            if (frs.length) {
+              const firstR = frs[0].getBoundingClientRect();
+              const lastR = frs[frs.length - 1].getBoundingClientRect();
+              if (y > lastR.bottom + 10) {
+                return { dst: from, after: true, detach: true, r: lastR, edge: lastR.bottom, text: 'خارج کردن از گروه (بخش جدید در پایین)' };
+              }
+              if (y < firstR.top - 10) {
+                return { dst: from, after: false, detach: true, r: firstR, edge: firstR.top, text: 'خارج کردن از گروه (بخش جدید در بالا)' };
+              }
+            }
+          }
+          return null;
+        }
         const dst = +f.dataset.b;
-        if (dst === from) return null;
         const r = f.getBoundingClientRect(), k = (y - r.top) / r.height;
+        if (dst === from) {
+          if (fromJ >= 0 && f.dataset.j !== undefined && +f.dataset.j !== fromJ) {
+            const after = k > 0.5;
+            return { dst, dstJ: +f.dataset.j, sameGroup: true, after, r, edge: after ? r.bottom : r.top, text: (after ? 'بعد از مورد ' : 'قبل از مورد ') + fa(+f.dataset.j + 1) };
+          }
+          return null;
+        }
         const a = S.blocks[from], b = S.blocks[dst];
         if (a?.items && b?.items && a.t === b.t && a.t !== 'table' && k > 0.25 && k < 0.75) {
-          return { dst, merge: true, r, text: 'ادغام با «' + name(dst) + '»' };
+          return { dst, merge: true, r, text: (fromJ >= 0 ? 'انتقال به گروه «' : 'ادغام با «') + name(dst) + '»' };
         }
         const after = k > 0.5;
         const frs = M.querySelectorAll(`[data-b="${dst}"]`);
         const edge = after ? frs[frs.length - 1].getBoundingClientRect().bottom : frs[0].getBoundingClientRect().top;
-        return { dst, after, r, edge, text: (after ? 'بعد از «' : 'قبل از «') + name(dst) + '»' };
+        return { dst, after, detach: fromJ >= 0, r, edge, text: (fromJ >= 0 ? 'خارج کردن از گروه ' : '') + (after ? 'بعد از «' : 'قبل از «') + name(dst) + '»' };
       };
 
       const show = (x, y) => {
@@ -4714,9 +5861,10 @@
             el.classList.toggle('drag-del', action === 'delete');
             el.style.transform = `translateX(${shift.toFixed(1)}px)`;
           });
+          const mCount = multiSel.size > 1 ? parseMultiKeys().length : 0;
           ghost.className = action === 'copy' ? 'act-copy' : 'act-del';
           ghost.style.cssText = `display:inline-flex;left:${x + 12}px;top:${y + 12}px`;
-          ghost.innerHTML = action === 'copy' ? copySvg : trashSvg;
+          ghost.innerHTML = (action === 'copy' ? copySvg : trashSvg) + (mCount > 1 ? `<span class="g-cnt">${fa(mCount)}</span>` : '');
           return;
         }
 
@@ -4726,12 +5874,15 @@
           el.classList.remove('drag-copy', 'drag-del');
           el.style.transform = '';
         });
-        drop = target(x, y);
+        const multiCount = multiSel.size > 1 ? parseMultiKeys().length : 0;
+        drop = multiCount > 1 ? null : target(x, y);
         ghost.className = '';
         ghost.style.cssText = `display:inline-flex;left:${x + 12}px;top:${y + 12}px`;
-        ghost.textContent = drop
-          ? `${name(from)} ← ${drop.text}`
-          : `${name(from)} | ↕ جابه‌جایی • → کپی • ← حذف`;
+        ghost.textContent = multiCount > 1
+          ? `${fa(multiCount)} مورد انتخاب‌شده | → کپی همه • ← حذف همه`
+          : (drop
+            ? `${name(from, fromJ)} ← ${drop.text}`
+            : `${name(from, fromJ)} | ${fromJ >= 0 ? '↕ جابه‌جایی/خروج از گروه' : '↕ جابه‌جایی'} • → کپی • ← حذف`);
         mark.className = drop?.merge ? 'merge' : '';
         mark.style.cssText = !drop ? '' : drop.merge
           ? `display:block;left:${drop.r.left}px;top:${drop.r.top}px;width:${drop.r.width}px;height:${drop.r.height}px`
@@ -4742,6 +5893,13 @@
       };
 
       const begin = () => {
+        if (from < 0) return;
+        pendingToggleOff = false;
+        const k = `${from}:${fromJ}`;
+        if (multiSel.size > 0 && !multiSel.has(k)) {
+          multiSel.add(k);
+          syncMultiUI();
+        }
         on = true;
         action = 'move';
         keepDom = true;
@@ -4752,10 +5910,81 @@
       };
 
       const apply = () => {
+        if (multiSel.size > 1 || (multiSel.size === 1 && (action === 'copy' || action === 'delete'))) {
+          if (action === 'copy') { copyMultiSelected(); return; }
+          if (action === 'delete') { deleteMultiSelected(); return; }
+          if (multiSel.size > 1) return;
+        }
+        if (fromJ >= 0 && S.blocks[from]?.items?.length > 1) {
+          const blk = S.blocks[from];
+          if (action === 'copy') {
+            const copy = JSON.parse(JSON.stringify(blk.items[fromJ]));
+            blk.items.splice(fromJ + 1, 0, copy);
+            blk.items.forEach((x, j) => { x.num = fa(j + 1) + '.'; });
+            renumMatch(blk);
+            sel = from;
+            selItem = fromJ + 1;
+            notify(`مورد ${fa(fromJ + 1)} در گروه کپی شد.`);
+            return;
+          }
+          if (action === 'delete') {
+            blk.items.splice(fromJ, 1);
+            if (blk.t === 'match' && Array.isArray(blk.leftItems) && blk.leftItems.length > 1 && fromJ < blk.leftItems.length) {
+              blk.leftItems.splice(fromJ, 1);
+            }
+            blk.items.forEach((x, j) => { x.num = fa(j + 1) + '.'; });
+            renumMatch(blk);
+            sel = from;
+            selItem = Math.min(fromJ, blk.items.length - 1);
+            notify(`مورد ${fa(fromJ + 1)} از گروه حذف شد.`);
+            return;
+          }
+          if (!drop) return;
+          if (drop.sameGroup) {
+            const [mv] = blk.items.splice(fromJ, 1);
+            let toIdx = drop.dstJ + (drop.after ? 1 : 0);
+            if (fromJ < toIdx) toIdx--;
+            blk.items.splice(toIdx, 0, mv);
+            blk.items.forEach((x, j) => { x.num = fa(j + 1) + '.'; });
+            renumMatch(blk);
+            sel = from;
+            selItem = toIdx;
+            return;
+          }
+          if (drop.merge) {
+            const dstBlk = S.blocks[drop.dst];
+            const [mv] = blk.items.splice(fromJ, 1);
+            dstBlk.items.push(mv);
+            if (blk.t === 'match' && Array.isArray(blk.leftItems) && blk.leftItems.length > 1 && fromJ < blk.leftItems.length) {
+              dstBlk.leftItems.push(...blk.leftItems.splice(fromJ, 1));
+            }
+            blk.items.forEach((x, j) => { x.num = fa(j + 1) + '.'; });
+            dstBlk.items.forEach((x, j) => { x.num = fa(j + 1) + '.'; });
+            renumMatch(blk);
+            renumMatch(dstBlk);
+            sel = drop.dst;
+            selItem = dstBlk.items.length - 1;
+            notify('سؤال به گروه مقصد منتقل شد.');
+            return;
+          }
+          if (drop.detach) {
+            const insertAt = drop.dst + (drop.after ? 1 : 0);
+            const newIdx = detachItemFromGroup(from, fromJ, insertAt);
+            if (newIdx >= 0) {
+              sel = newIdx;
+              selItem = 0;
+              notify('سؤال از گروه خارج و به بخش جداگانه تبدیل شد.');
+            }
+            return;
+          }
+          return;
+        }
+
         if (action === 'copy') {
           const copy = JSON.parse(JSON.stringify(S.blocks[from]));
           S.blocks.splice(from + 1, 0, copy);
           sel = from + 1;
+          selItem = 0;
           relabel();
           notify(`بخش «${T[copy.t][0]}» کپی شد.`);
           return;
@@ -4764,6 +5993,7 @@
           const removed = S.blocks[from];
           S.blocks.splice(from, 1);
           sel = -1;
+          selItem = -1;
           relabel();
           notify(`بخش «${T[removed.t][0]}» حذف شد.`);
           return;
@@ -4781,44 +6011,162 @@
           S.blocks.splice(S.blocks.indexOf(b) + (drop.after ? 1 : 0), 0, a);
         }
         sel = S.blocks.indexOf(drop.merge ? b : a);
+        selItem = 0;
         relabel();
       };
 
       const end = cancel => {
-        clearTimeout(timer);
+        clearTimeout(selTimer);
+        clearTimeout(dragTimer);
+        selTimer = dragTimer = null;
         if (on) {
           clearSrcFX();
+          const didMultiAction = !cancel && (action === 'copy' || action === 'delete') && multiSel.size > 0;
           if (!cancel && (action !== 'move' || drop)) apply();
           on = false;
           action = 'move';
           keepDom = false;
           swallow = true;
-          setTimeout(() => swallow = false, 50);
+          setTimeout(() => swallow = false, 80);
           document.body.classList.remove('moving');
           ghost.className = '';
           ghost.style.display = mark.style.display = 'none';
-          done();
+          if (!didMultiAction) done();
+        } else if (instantMode && !cancel && !movedTooMuch) {
+          // در حالت سلکت فعال: یک کلیک/لمس ساده فوراً مورد را اضافه یا حذف می‌کند
+          document.activeElement?.blur?.();
+          getSelection()?.removeAllRanges?.();
+          if (holdP) {
+            if (multiSelP.has(holdP)) multiSelP.delete(holdP);
+            else { multiSelP.add(holdP); activePath = holdP; }
+          } else if (from >= 0) {
+            const k = `${from}:${fromJ}`;
+            if (multiSel.has(k)) multiSel.delete(k);
+            else { multiSel.add(k); sel = from; selItem = fromJ >= 0 ? fromJ : 0; }
+          }
+          syncMultiUI();
+          props();
+          window.__syncTextBoxUI?.();
+          swallow = true;
+          setTimeout(() => swallow = false, 80);
+        } else if (didSelect) {
+          if (!cancel && pendingToggleOff) {
+            if (holdP) multiSelP.delete(holdP);
+            else if (from >= 0) multiSel.delete(`${from}:${fromJ}`);
+            syncMultiUI();
+            props();
+            window.__syncTextBoxUI?.();
+          }
+          swallow = true;
+          setTimeout(() => swallow = false, 80);
         }
+        didSelect = false;
+        pendingToggleOff = false;
+        instantMode = false;
+        movedTooMuch = false;
         from = -1;
+        fromJ = -1;
+        holdP = '';
       };
 
       M.addEventListener('pointerdown', e => {
+        if (e.button || document.body.classList.contains('hand-mode') || e.target.closest('.rs, .item-rs, .tbl-col-resizer, input, button, [data-a], [data-fb]')) return;
         const f = e.target.closest('[data-b]');
-        if (!f || e.button || e.target.closest('.rs, input, button, [data-a], [data-fb]')) return;
-        from = +f.dataset.b;
+        const pOnly = !f ? e.target.closest('[data-p]') : null;
+        if (!f && !pOnly) return;
+
         start = { x: e.clientX, y: e.clientY };
-        timer = setTimeout(begin, 500);
+        didSelect = false;
+        pendingToggleOff = false;
+        movedTooMuch = false;
+        instantMode = getMultiCount() > 0;
+
+        if (f) {
+          from = +f.dataset.b;
+          const blk = S.blocks[from];
+          const isMulti = !!(blk?.items && blk.items.length > 1 && blk.t !== 'table');
+          fromJ = (isMulti && !e.target.closest('.tt') && f.dataset.j !== undefined) ? +f.dataset.j : -1;
+          holdP = '';
+          const k = `${from}:${fromJ}`;
+          if (instantMode) {
+            // وقتی حالت سلکت فعال است: جلوگیری از باز شدن کیبورد/فوکوس متن + آماده برای کشیدن فوری به چپ و راست
+            e.preventDefault();
+            dragTimer = setTimeout(begin, 1000);
+          } else {
+            selTimer = setTimeout(() => {
+              didSelect = true;
+              document.activeElement?.blur?.();
+              getSelection()?.removeAllRanges?.();
+              if (multiSel.has(k)) {
+                pendingToggleOff = true;
+              } else {
+                multiSel.add(k);
+                sel = from;
+                selItem = fromJ >= 0 ? fromJ : 0;
+                syncMultiUI();
+                props();
+                window.__syncTextBoxUI?.();
+              }
+            }, 500);
+            dragTimer = setTimeout(begin, 1000);
+          }
+        } else if (pOnly?.dataset?.p) {
+          from = -1;
+          fromJ = -1;
+          holdP = pOnly.dataset.p;
+          if (instantMode) {
+            e.preventDefault();
+          } else {
+            selTimer = setTimeout(() => {
+              didSelect = true;
+              document.activeElement?.blur?.();
+              getSelection()?.removeAllRanges?.();
+              if (multiSelP.has(holdP)) {
+                pendingToggleOff = true;
+              } else {
+                multiSelP.add(holdP);
+                activePath = holdP;
+                syncMultiUI();
+                props();
+                window.__syncTextBoxUI?.();
+              }
+            }, 500);
+          }
+        }
       });
       window.addEventListener('pointermove', e => {
-        if (from < 0) return;
-        if (on) show(e.clientX, e.clientY);
-        else if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 6) { clearTimeout(timer); from = -1; }
+        if (from < 0 && !holdP) return;
+        if (on) {
+          show(e.clientX, e.clientY);
+          return;
+        }
+        const dx = e.clientX - start.x;
+        const dy = e.clientY - start.y;
+        const dist = Math.hypot(dx, dy);
+
+        // در حالت سلکت فعال: کشیدن فوری به چپ یا راست بدون نیاز به نگه‌داشتن
+        if (instantMode && from >= 0 && Math.abs(dx) > 18 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+          clearTimeout(selTimer);
+          clearTimeout(dragTimer);
+          selTimer = dragTimer = null;
+          begin();
+          show(e.clientX, e.clientY);
+          return;
+        }
+
+        if (dist > 8) {
+          movedTooMuch = true;
+          clearTimeout(selTimer);
+          clearTimeout(dragTimer);
+          selTimer = dragTimer = null;
+          if (!didSelect && !instantMode) { from = -1; fromJ = -1; holdP = ''; }
+        }
       });
       window.addEventListener('pointerup', () => end(false));
       window.addEventListener('pointercancel', () => end(true));
       window.addEventListener('keydown', e => { if (e.key === 'Escape' && on) end(true); });
       M.addEventListener('touchmove', e => { if (on) e.preventDefault(); }, { passive: false });
-      M.addEventListener('contextmenu', e => { if (on) e.preventDefault(); });
+      M.addEventListener('contextmenu', e => { if (on || didSelect) e.preventDefault(); });
       M.addEventListener('dragstart', e => { if (from >= 0) e.preventDefault(); }, true);
       M.addEventListener('click', e => { if (swallow) { e.stopPropagation(); e.preventDefault(); } }, true);
     })();
